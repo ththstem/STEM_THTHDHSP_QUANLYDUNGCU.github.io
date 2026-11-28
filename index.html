@@ -15,41 +15,60 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,800&display=swap" rel="stylesheet">
     <style>
+        /*
+          BẢNG MÀU:
+          Palladian #EEE9DF | Oatmeal #C9C1B1 | Blue Fantastic #2C3B4D
+          Burning Flame #FFB162 | Truffle Trouble #A35139 | Abyssal Anchorfish Blue #1B2632
+        */
         :root, [data-theme="dark"] {
-            --bg: #223a6b;
-            --nav: #0b0b0f;
-            --nav-text: #cbd5e1;
-            --nav-strong: #ffffff;
-            --nav-line: rgba(255,255,255,.14);
-            --on-bg: #ffffff;
-            --on-bg-soft: #c3d0ee;
-            --on-bg-line: rgba(255,255,255,.18);
-            --card: #f5efe0;
-            --ink: #14213d;
-            --ink-soft: #5b6478;
-            --line: #ddd4bd;
-            --field: #ffffff;
-            --btn: #0b0b0f;
-            --btn-text: #ffffff;
+            --bg: #2C3B4D;
+            --nav: #1B2632;
+            --nav-text: #C9C1B1;
+            --nav-strong: #EEE9DF;
+            --nav-line: rgba(238,233,223,.16);
+            --nav-accent: #FFB162;
+            --on-bg: #EEE9DF;
+            --on-bg-soft: #C9C1B1;
+            --on-bg-line: rgba(238,233,223,.22);
+            --accent: #FFB162;
+            --card: #EEE9DF;
+            --ink: #1B2632;
+            --ink-soft: #5A6577;
+            --line: #C9C1B1;
+            --field: #F7F4ED;
+            --btn: #A35139;
+            --btn-text: #EEE9DF;
+            --link: #A35139;
+            --hero-btn-bg: #FFB162;
+            --hero-btn-text: #1B2632;
+            --chip-active-bg: #FFB162;
+            --chip-active-text: #1B2632;
             --shadow: 0 10px 30px rgba(0,0,0,.35);
         }
         [data-theme="light"] {
-            --bg: #f3efe4;
-            --nav: #ffffff;
-            --nav-text: #475569;
-            --nav-strong: #0b0b0f;
-            --nav-line: rgba(0,0,0,.12);
-            --on-bg: #14213d;
-            --on-bg-soft: #4b5878;
-            --on-bg-line: rgba(20,33,61,.18);
-            --card: #ffffff;
-            --ink: #14213d;
-            --ink-soft: #64708a;
-            --line: #e4e0d2;
-            --field: #faf8f2;
-            --btn: #223a6b;
-            --btn-text: #ffffff;
-            --shadow: 0 10px 30px rgba(34,58,107,.15);
+            --bg: #EEE9DF;
+            --nav: #1B2632;
+            --nav-text: #C9C1B1;
+            --nav-strong: #EEE9DF;
+            --nav-line: rgba(238,233,223,.16);
+            --nav-accent: #FFB162;
+            --on-bg: #1B2632;
+            --on-bg-soft: #4A5668;
+            --on-bg-line: rgba(27,38,50,.22);
+            --accent: #A35139;
+            --card: #F9F6F0;
+            --ink: #1B2632;
+            --ink-soft: #66707F;
+            --line: #C9C1B1;
+            --field: #EEE9DF;
+            --btn: #A35139;
+            --btn-text: #EEE9DF;
+            --link: #A35139;
+            --hero-btn-bg: #1B2632;
+            --hero-btn-text: #EEE9DF;
+            --chip-active-bg: #1B2632;
+            --chip-active-text: #EEE9DF;
+            --shadow: 0 10px 30px rgba(44,59,77,.18);
         }
         html { scroll-behavior: smooth; }
         body {
@@ -59,6 +78,8 @@
             transition: background-color .25s, color .25s;
         }
         .brand-font { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; }
+        .accent { color: var(--accent); }
+        .link-c { color: var(--link); }
 
         /* NAVBAR */
         .topnav {
@@ -76,7 +97,7 @@
             position: relative;
         }
         .nav-link:hover { color: var(--nav-strong); }
-        .nav-link.active { color: var(--nav-strong); background: var(--nav-line); }
+        .nav-link.active { color: var(--nav-accent); background: var(--nav-line); }
         .nav-btn {
             color: var(--nav-strong);
             border: 1px solid var(--nav-line);
@@ -102,12 +123,11 @@
         .hero-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--on-bg); }
         .hero-soft { color: var(--on-bg-soft); }
         .btn-light {
-            background: #ffffff; color: #14213d; font-weight: 600;
+            background: var(--hero-btn-bg); color: var(--hero-btn-text); font-weight: 600;
             border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
             display: inline-flex; align-items: center; gap: .6rem;
             transition: transform .2s, box-shadow .2s;
         }
-        [data-theme="light"] .btn-light { background: #223a6b; color: #fff; }
         .btn-light:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
         .btn-outline {
             border: 1px solid var(--on-bg-line); color: var(--on-bg); font-weight: 600;
@@ -139,8 +159,8 @@
             outline: none;
             transition: border-color .2s;
         }
-        .field:focus { border-color: #2563eb; }
-        .field::placeholder { color: #9aa3b5; }
+        .field:focus { border-color: #A35139; }
+        .field::placeholder { color: #8d95a3; }
         .btn-primary {
             background: var(--btn); color: var(--btn-text);
             font-weight: 600; border-radius: .75rem;
@@ -153,8 +173,10 @@
             font-weight: 500; border-radius: .75rem;
             transition: background .2s;
         }
-        .btn-ghost:hover { background: rgba(0,0,0,.05); }
+        .btn-ghost:hover { background: rgba(27,38,50,.07); }
         .btn-disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; border-radius: .75rem; font-weight: 600; }
+        .btn-flame { background: #FFB162; color: #1B2632; font-weight: 600; transition: transform .2s, opacity .2s; }
+        .btn-flame:hover { transform: scale(1.02); opacity: .92; }
 
         /* CHIPS */
         .chip {
@@ -163,8 +185,7 @@
             transition: all .2s;
         }
         .chip:hover { color: var(--on-bg); }
-        .chip.active { background: #ffffff; color: #14213d; border-color: #ffffff; }
-        [data-theme="light"] .chip.active { background: #223a6b; color: #fff; border-color: #223a6b; }
+        .chip.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
 
         /* SEARCH */
         .search-field {
@@ -172,12 +193,12 @@
             border-radius: .6rem; padding: .6rem 1rem .6rem 2.5rem; font-size: .875rem; width: 100%; outline: none;
         }
         .search-field::placeholder { color: var(--on-bg-soft); }
-        .search-field:focus { border-color: var(--on-bg); }
+        .search-field:focus { border-color: var(--accent); }
 
         .section-title { color: var(--on-bg); }
-        .table-head { background: rgba(0,0,0,.04); color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+        .table-head { background: rgba(27,38,50,.06); color: var(--ink-soft); border-bottom: 1px solid var(--line); }
         .row-line > tr { border-bottom: 1px solid var(--line); }
-        .row-line > tr:hover { background: rgba(0,0,0,.03); }
+        .row-line > tr:hover { background: rgba(27,38,50,.04); }
     </style>
 </head>
 <body class="min-h-screen">
@@ -186,7 +207,7 @@
     <header class="topnav">
         <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
+                <div class="w-10 h-10 rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0" style="background:#EEE9DF">
                     <img src="./STEM_THTHDHSP_LOGO.png" alt="STEM THTH Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
                 </div>
                 <span class="brand-font text-2xl" style="color:var(--nav-strong)">CLB STEM THTH</span>
@@ -201,7 +222,7 @@
                 </button>
                 <button onclick="switchTab('ghichu')" id="btn-ghichu" class="nav-link">
                     <i class="fa-solid fa-note-sticky"></i> <span data-i18n="tabGhichu">Ghi Chú CLB</span>
-                    <i id="lock-icon-ghichu" class="fa-solid fa-lock text-xs text-amber-400 ml-1"></i>
+                    <i id="lock-icon-ghichu" class="fa-solid fa-lock text-xs ml-1" style="color:#FFB162"></i>
                 </button>
             </nav>
 
@@ -214,9 +235,9 @@
                 <button id="btn-theme" onclick="toggleTheme()" class="nav-icon-btn" title="Theme">
                     <i id="theme-icon" class="fa-solid fa-sun"></i>
                 </button>
-                <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT ADMIN (trá hình) -->
+                <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT (trá hình) -->
                 <button id="btn-admin-auth" onclick="toggleAdminLogin()" class="nav-btn">
-                    <i class="fa-solid fa-paper-plane"></i> <span id="admin-auth-text">Nhắn gửi thông điệp</span>
+                    <i class="fa-solid fa-paper-plane" style="color:#FFB162"></i> <span id="admin-auth-text">Nhắn gửi thông điệp</span>
                 </button>
             </div>
         </div>
@@ -230,7 +251,7 @@
                 <p class="hero-soft text-base md:text-lg">CLB STEM THTH – ĐHSP</p>
                 <h1 class="hero-title text-5xl md:text-6xl" data-i18n="heroTitle">Quản Lý Kho & Ghi Chú</h1>
                 <p class="hero-soft text-lg md:text-xl leading-relaxed flex items-start gap-2">
-                    <i class="fa-solid fa-bolt text-amber-400 mt-1.5"></i>
+                    <i class="fa-solid fa-bolt accent mt-1.5"></i>
                     <span data-i18n="syncLine">Đồng bộ thời gian thực (Firebase Realtime DB)</span>
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
@@ -242,13 +263,13 @@
             </div>
 
             <div class="card-bg rounded-2xl p-8 space-y-3">
-                <div class="flex items-center gap-2 text-sm font-semibold" style="color:#047857">
+                <div class="flex items-center gap-2 text-sm font-semibold link-c">
                     <i class="fa-solid fa-clock"></i>
                     <span data-i18n="lastUpdated">Cập nhật lần cuối:</span>
                 </div>
                 <span id="last-updated-time" class="block text-2xl md:text-3xl font-bold">Chờ dữ liệu...</span>
                 <p class="text-sm muted flex items-center gap-2">
-                    <i class="fa-solid fa-bolt text-amber-500"></i>
+                    <i class="fa-solid fa-bolt link-c"></i>
                     <span data-i18n="syncLine">Đồng bộ thời gian thực (Firebase Realtime DB)</span>
                 </p>
             </div>
@@ -274,7 +295,7 @@
         <main id="tab-kho" class="space-y-6">
             <div class="flex flex-col lg:flex-row justify-between gap-4 items-stretch lg:items-center">
                 <div class="flex items-center gap-2 text-2xl font-bold section-title">
-                    <i class="fa-solid fa-warehouse"></i>
+                    <i class="fa-solid fa-warehouse accent"></i>
                     <h2 data-i18n="khoTitle">Danh Sách Dụng Cụ STEM</h2>
                 </div>
 
@@ -306,7 +327,7 @@
         <!-- TAB 2: NHẬT KÝ MƯỢN TRẢ -->
         <main id="tab-nhatky" class="space-y-6 hidden">
             <div class="flex items-center gap-2 text-2xl font-bold section-title">
-                <i class="fa-solid fa-id-card"></i>
+                <i class="fa-solid fa-id-card accent"></i>
                 <h2 data-i18n="logTitle">Theo Dõi Mượn & Trả</h2>
             </div>
 
@@ -336,7 +357,7 @@
         <main id="tab-ghichu" class="space-y-6 hidden">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div class="flex items-center gap-2 text-2xl font-bold section-title">
-                    <i class="fa-solid fa-note-sticky text-amber-400"></i>
+                    <i class="fa-solid fa-note-sticky accent"></i>
                     <h2 data-i18n="noteTitle">Sổ Ghi Chú CLB</h2>
                 </div>
                 <button onclick="openNoteModal()" class="btn-light !py-2.5 !px-4 !text-sm">
@@ -349,11 +370,11 @@
 
     </div>
 
-    <!-- MODAL ĐĂNG NHẬP ADMIN (giao diện trá hình) -->
+    <!-- MODAL ĐĂNG NHẬP (giao diện trá hình) -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="card-bg w-full max-w-sm rounded-2xl p-6 space-y-4 relative">
             <div class="text-center">
-                <div class="w-12 h-12 bg-amber-500/15 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl border border-amber-500/30">
+                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl border" style="background:rgba(255,177,98,.2);color:#A35139;border-color:rgba(163,81,57,.35)">
                     <i class="fa-solid fa-paper-plane"></i>
                 </div>
                 <h3 class="text-lg font-bold" data-i18n="loginTitle">Nhắn gửi thông điệp</h3>
@@ -418,7 +439,7 @@
         <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
             <div>
                 <h3 class="text-xl font-bold mb-1" data-i18n="borrowTitle">Đăng Ký Mượn Dụng Cụ</h3>
-                <p id="borrow-item-title" class="text-xs font-semibold" style="color:#0369a1">Mượn: ... (Tối đa mượn: 0)</p>
+                <p id="borrow-item-title" class="text-xs font-semibold link-c">Mượn: ... (Tối đa mượn: 0)</p>
             </div>
             <form id="borrow-form" onsubmit="handleBorrowSubmit(event)" class="space-y-3.5">
                 <input type="hidden" id="borrow-item-id">
@@ -459,7 +480,7 @@
         <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 relative">
             <div>
                 <h3 class="text-xl font-bold mb-1" data-i18n="returnTitle">Cập Nhật Trả Đồ</h3>
-                <p id="return-item-info" class="text-xs font-semibold" style="color:#0369a1">Người mượn: ...</p>
+                <p id="return-item-info" class="text-xs font-semibold link-c">Người mượn: ...</p>
             </div>
             <form id="return-form" onsubmit="handleReturnSubmit(event)" class="space-y-4">
                 <input type="hidden" id="return-log-id">
@@ -467,8 +488,8 @@
                     <span class="text-xs font-medium" data-i18n="returnStatusLbl">Trạng thái trả đồ:</span>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="return-toggle-status" class="sr-only peer" onchange="toggleStatusText(this)">
-                        <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                        <span id="toggle-label" class="ml-2.5 text-xs font-bold text-amber-600">Đang mượn</span>
+                        <div class="w-11 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600" style="background:#C9C1B1"></div>
+                        <span id="toggle-label" class="ml-2.5 text-xs font-bold" style="color:#A35139">Đang mượn</span>
                     </label>
                 </div>
                 <div>
@@ -480,7 +501,7 @@
                                 <img id="return-img-preview" src="" class="w-full h-full object-cover">
                             </div>
                             <div id="return-upload-placeholder" class="flex items-center gap-2">
-                                <i class="fa-solid fa-camera text-base text-emerald-600"></i>
+                                <i class="fa-solid fa-camera text-base link-c"></i>
                                 <span id="return-file-label" class="text-xs truncate" data-i18n="returnImgPh">Chọn hoặc chụp ảnh...</span>
                             </div>
                         </label>
@@ -492,7 +513,7 @@
                 </div>
                 <div class="flex gap-3 pt-2">
                     <button type="button" onclick="closeModal('return-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition" data-i18n="saveChanges">Lưu Thay Đổi</button>
+                    <button type="submit" class="flex-1 btn-primary py-2.5 text-sm" data-i18n="saveChanges">Lưu Thay Đổi</button>
                 </div>
             </form>
         </div>
@@ -501,7 +522,7 @@
     <!-- MODAL GHI CHÚ -->
     <div id="note-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
         <div class="card-bg w-full max-w-lg rounded-2xl p-6 space-y-5 relative">
-            <h3 id="note-modal-title" class="text-xl font-bold" style="color:#b45309">Thêm Ghi Chú Mới</h3>
+            <h3 id="note-modal-title" class="text-xl font-bold link-c">Thêm Ghi Chú Mới</h3>
             <form id="note-form" onsubmit="handleSaveNote(event)" class="space-y-4">
                 <input type="hidden" id="note-id">
                 <div>
@@ -514,7 +535,7 @@
                 </div>
                 <div class="flex gap-3 pt-2">
                     <button type="button" onclick="closeModal('note-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl text-sm transition" data-i18n="noteSave">Lưu Ghi Chú</button>
+                    <button type="submit" class="flex-1 btn-flame py-2.5 rounded-xl text-sm" data-i18n="noteSave">Lưu Ghi Chú</button>
                 </div>
             </form>
         </div>
@@ -550,7 +571,7 @@
         const I18N = {
             vi: {
                 tabKho: 'Kho Thiết Bị', tabNhatky: 'Nhật Ký Mượn Trả', tabGhichu: 'Ghi Chú CLB',
-                authIn: 'Nhắn gửi thông điệp', authOut: 'Đăng xuất Admin',
+                authIn: 'Nhắn gửi thông điệp', authOut: 'Chúc bạn may mắn',
                 heroTitle: 'Quản Lý Kho & Ghi Chú',
                 syncLine: 'Đồng bộ thời gian thực (Firebase Realtime DB)',
                 lastUpdated: 'Cập nhật lần cuối:', waiting: 'Chờ dữ liệu...',
@@ -584,15 +605,18 @@
                 viewImg: 'Xem ảnh', none: 'Không có', btnReturn: 'Trả', updated: 'Cập nhật:', unknown: 'Chưa rõ',
                 borrowItemTitle: (n, a) => `Mượn: ${n} (Sẵn có: ${a})`, borrowMax: (a) => `Số lượng mượn (Tối đa: ${a})`,
                 returnInfo: (b, n) => `Người mượn: ${b} (${n})`,
-                alLogout: 'Đã đăng xuất khỏi chế độ Admin!', alLoginOk: 'Đăng nhập Admin thành công!', alPinBad: 'Mã PIN không chính xác. Vui lòng thử lại!',
-                alNoteTab: 'Mục Ghi Chú yêu cầu quyền Admin để xem và chỉnh sửa!', alNoteAdmin: 'Bạn cần quyền Admin để thêm/sửa ghi chú!',
+                // Các thông báo trá hình
+                alLogout: 'Chúc bạn may mắn!',
+                alPinBad: 'Chúc bạn có một ngày vui vẻ',
+                alNoteTab: 'Chúc bạn có một ngày vui vẻ',
+                alNoteAdmin: 'Chúc bạn có một ngày vui vẻ',
                 alQty: 'Số lượng vượt quá giới hạn sẵn có!',
                 cfDelItem: 'Bạn có chắc chắn muốn xóa dụng cụ này khỏi hệ thống?', cfDelLog: 'Bạn có chắc chắn muốn xóa dòng nhật ký này?',
                 cfDelNote: 'Bạn muốn xóa ghi chú này?'
             },
             en: {
                 tabKho: 'Equipment', tabNhatky: 'Borrow Log', tabGhichu: 'Club Notes',
-                authIn: 'Send a message', authOut: 'Log out Admin',
+                authIn: 'Send a message', authOut: 'Good luck',
                 heroTitle: 'Inventory & Notes',
                 syncLine: 'Realtime sync (Firebase Realtime DB)',
                 lastUpdated: 'Last updated:', waiting: 'Waiting for data...',
@@ -626,8 +650,11 @@
                 viewImg: 'View photo', none: 'None', btnReturn: 'Return', updated: 'Updated:', unknown: 'Unknown',
                 borrowItemTitle: (n, a) => `Borrow: ${n} (Available: ${a})`, borrowMax: (a) => `Quantity (Max: ${a})`,
                 returnInfo: (b, n) => `Borrower: ${b} (${n})`,
-                alLogout: 'Logged out of Admin mode!', alLoginOk: 'Admin login successful!', alPinBad: 'Incorrect PIN. Please try again!',
-                alNoteTab: 'The Notes section requires Admin access!', alNoteAdmin: 'You need Admin access to add/edit notes!',
+                // Disguised messages
+                alLogout: 'Good luck!',
+                alPinBad: 'Have a nice day',
+                alNoteTab: 'Have a nice day',
+                alNoteAdmin: 'Have a nice day',
                 alQty: 'Quantity exceeds available stock!',
                 cfDelItem: 'Are you sure you want to delete this equipment?', cfDelLog: 'Are you sure you want to delete this log entry?',
                 cfDelNote: 'Delete this note?'
@@ -656,8 +683,7 @@
             document.getElementById('last-updated-time').innerText = lastUpdated || t('waiting');
             document.getElementById('admin-auth-text').innerText = isAdmin ? t('authOut') : t('authIn');
             document.getElementById('toggle-label').innerText = document.getElementById('return-toggle-status').checked ? t('stReturned') : t('stBorrowing');
-            if (!document.getElementById('note-id').value) document.getElementById('note-modal-title').innerText = t('noteModalAdd');
-            else document.getElementById('note-modal-title').innerText = t('noteModalEdit');
+            document.getElementById('note-modal-title').innerText = document.getElementById('note-id').value ? t('noteModalEdit') : t('noteModalAdd');
             renderItems(); renderLogs(); renderNotes();
         }
         window.toggleLang = function() {
@@ -737,7 +763,7 @@
             });
         }
 
-        // XỬ LÝ AUTH ADMIN
+        // XỬ LÝ AUTH (trá hình)
         window.toggleAdminLogin = function() {
             if (isAdmin) {
                 isAdmin = false;
@@ -759,8 +785,9 @@
                 isAdmin = true;
                 closeModal('admin-login-modal');
                 updateAdminUI();
-                alert(t('alLoginOk'));
+                // Đăng nhập thành công: không hiện thông báo nào để không lộ
             } else {
+                document.getElementById('admin-pin-input').value = '';
                 alert(t('alPinBad'));
             }
         };
@@ -817,14 +844,14 @@
                 let canBorrow = false;
 
                 if (item.status === 'Cố định') {
-                    statusBadge = `<span class="bg-purple-100 text-purple-700 border border-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-lock mr-1"></i>${t('badgeFixed')}</span>`;
+                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#2C3B4D;color:#EEE9DF;border-color:#1B2632"><i class="fa-solid fa-lock mr-1"></i>${t('badgeFixed')}</span>`;
                 } else if (item.status === 'Đang hư / Cần sửa chữa') {
-                    statusBadge = `<span class="bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-wrench mr-1"></i>${t('badgeBroken')}</span>`;
+                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#A35139;color:#EEE9DF;border-color:#A35139"><i class="fa-solid fa-wrench mr-1"></i>${t('badgeBroken')}</span>`;
                 } else if (available > 0) {
-                    statusBadge = `<span class="bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-check mr-1"></i>${t('badgeReady')} (${available})</span>`;
+                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#FFB162;color:#1B2632;border-color:#FFB162"><i class="fa-solid fa-check mr-1"></i>${t('badgeReady')} (${available})</span>`;
                     canBorrow = true;
                 } else {
-                    statusBadge = `<span class="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-hand-holding mr-1"></i>${t('badgeOut')}</span>`;
+                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#C9C1B1;color:#1B2632;border-color:#C9C1B1"><i class="fa-solid fa-hand-holding mr-1"></i>${t('badgeOut')}</span>`;
                 }
 
                 const card = document.createElement('div');
@@ -833,12 +860,12 @@
                     <div class="h-44 relative overflow-hidden flex items-center justify-center p-2" style="background:var(--field)">
                         <img src="${item.img || 'https://via.placeholder.com/300?text=STEM+THTH'}" alt="${item.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
                         <div class="absolute top-3 left-3">${statusBadge}</div>
-                        ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-3 right-3 bg-rose-600/90 hover:bg-rose-600 text-white w-8 h-8 rounded-xl flex items-center justify-center transition"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                        ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-3 right-3 text-white w-8 h-8 rounded-xl flex items-center justify-center transition hover:opacity-90" style="background:#A35139"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
                             <h3 class="font-bold text-base line-clamp-2">${item.name}</h3>
-                            <p class="text-xs muted mt-1">${t('totalStock')} <b style="color:var(--ink)">${item.totalQty}</b> | ${t('borrowing')} <b class="text-amber-600">${item.borrowed || 0}</b></p>
+                            <p class="text-xs muted mt-1">${t('totalStock')} <b style="color:var(--ink)">${item.totalQty}</b> | ${t('borrowing')} <b class="link-c">${item.borrowed || 0}</b></p>
                         </div>
                         <button onclick="openBorrowModal('${item.id}')" ${!canBorrow ? 'disabled' : ''} class="w-full py-2.5 text-xs flex items-center justify-center gap-2 ${canBorrow ? 'btn-primary' : 'btn-disabled'}">
                             <i class="fa-solid fa-hand-holding"></i> ${canBorrow ? t('btnBorrow') : t('btnNoBorrow')}
@@ -949,27 +976,30 @@
             logs.forEach(log => {
                 const tr = document.createElement('tr');
                 const isReturned = log.status === 'Đã trả';
+                const badgeStyle = isReturned
+                    ? 'background:#2C3B4D;color:#EEE9DF;border-color:#2C3B4D'
+                    : 'background:#FFB162;color:#1B2632;border-color:#FFB162';
 
                 tr.innerHTML = `
                     <td class="p-4 font-semibold">${log.borrower}</td>
                     <td class="p-4 muted">${log.className}</td>
-                    <td class="p-4 font-medium" style="color:#0369a1">${log.itemName}</td>
+                    <td class="p-4 font-medium link-c">${log.itemName}</td>
                     <td class="p-4 font-bold">${log.qty || 1}</td>
                     <td class="p-4 muted max-w-xs truncate">${log.purpose || '---'}</td>
                     <td class="p-4 muted">${log.borrowDate}</td>
                     <td class="p-4 muted">${log.returnDate}</td>
                     <td class="p-4">
-                        <span class="${isReturned ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-amber-100 text-amber-700 border-amber-200'} border text-xs font-bold px-2.5 py-1 rounded-lg">
+                        <span class="border text-xs font-bold px-2.5 py-1 rounded-lg" style="${badgeStyle}">
                             ${statusLabel(log.status)}
                         </span>
                     </td>
                     <td class="p-4 muted max-w-xs truncate">${log.returnNote || '---'}</td>
                     <td class="p-4">
-                        ${log.returnImg ? `<a href="${log.returnImg}" target="_blank" class="text-emerald-700 hover:underline flex items-center gap-1 text-xs"><i class="fa-solid fa-image"></i> ${t('viewImg')}</a>` : `<span class="muted">${t('none')}</span>`}
+                        ${log.returnImg ? `<a href="${log.returnImg}" target="_blank" class="link-c hover:underline flex items-center gap-1 text-xs"><i class="fa-solid fa-image"></i> ${t('viewImg')}</a>` : `<span class="muted">${t('none')}</span>`}
                     </td>
                     <td class="p-4 text-center ${isAdmin ? '' : 'hidden'} admin-only-col">
-                        <button onclick="openReturnModal('${log.id}')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-2.5 py-1 rounded-lg text-xs font-medium transition mr-1"><i class="fa-solid fa-pen"></i> ${t('btnReturn')}</button>
-                        <button onclick="deleteLog('${log.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2 py-1 rounded-lg text-xs transition"><i class="fa-solid fa-trash"></i></button>
+                        <button onclick="openReturnModal('${log.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition mr-1 hover:opacity-80" style="background:#FFB162;color:#1B2632"><i class="fa-solid fa-pen"></i> ${t('btnReturn')}</button>
+                        <button onclick="deleteLog('${log.id}')" class="px-2 py-1 rounded-lg text-xs transition hover:opacity-80" style="background:#A35139;color:#EEE9DF"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -1032,11 +1062,11 @@
                 card.className = 'card-bg rounded-2xl p-5 space-y-3 relative transition';
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-bold text-lg line-clamp-1" style="color:#b45309">${note.title}</h3>
+                        <h3 class="font-bold text-lg line-clamp-1 link-c">${note.title}</h3>
                         ${isAdmin ? `
                         <div class="flex gap-1">
                             <button onclick="editNote('${note.id}')" class="muted hover:opacity-70 p-1"><i class="fa-solid fa-pen text-xs"></i></button>
-                            <button onclick="deleteNote('${note.id}')" class="text-rose-600 hover:text-rose-500 p-1"><i class="fa-solid fa-trash text-xs"></i></button>
+                            <button onclick="deleteNote('${note.id}')" class="link-c hover:opacity-70 p-1"><i class="fa-solid fa-trash text-xs"></i></button>
                         </div>` : ''}
                     </div>
                     <p class="text-sm whitespace-pre-line leading-relaxed">${note.content}</p>
@@ -1157,10 +1187,12 @@
             const label = document.getElementById('toggle-label');
             if (checkbox.checked) {
                 label.innerText = t('stReturned');
-                label.className = 'ml-2.5 text-xs font-bold text-emerald-600';
+                label.className = 'ml-2.5 text-xs font-bold text-emerald-700';
+                label.style.color = '';
             } else {
                 label.innerText = t('stBorrowing');
-                label.className = 'ml-2.5 text-xs font-bold text-amber-600';
+                label.className = 'ml-2.5 text-xs font-bold';
+                label.style.color = '#A35139';
             }
         };
 
