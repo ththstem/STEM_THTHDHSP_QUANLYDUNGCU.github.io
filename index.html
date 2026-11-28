@@ -372,9 +372,9 @@
                         <div class="w-11 h-11 bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
                             <img src="./STEM_THTHDHSP_LOGO.png" alt="STEM THTH Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
                         </div>
-                        <span class="brand-font text-xl text-white tracking-wide">CLB STEM THTH ĐHSP</span>
+                        <span class="brand-font text-xl text-white tracking-wide" data-i18n="footerBrand">CLB STEM THTH ĐHSP</span>
                     </div>
-                    <p class="text-sm text-slate-300 leading-relaxed">
+                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="footerDesc">
                         CLB STEM trường Trung học Thực hành Đại học Sư phạm - nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.
                     </p>
                 </div>
@@ -382,22 +382,22 @@
                 <!-- Cột 2: Khám phá -->
                 <div class="space-y-4">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <i class="fa-solid fa-compass"></i> KHÁM PHÁ
+                        <i class="fa-solid fa-compass"></i> <span data-i18n="footerExplore">KHÁM PHÁ</span>
                     </h4>
                     <ul class="space-y-2.5 text-sm text-slate-300">
                         <li>
                             <a href="#" onclick="switchTab('kho');window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> Trang chủ
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footerHome">Trang chủ</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" onclick="switchTab('kho');return false;" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> Hoạt động Gần Đây
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footerActivities">Hoạt động Gần Đây</span>
                             </a>
                         </li>
                         <li>
                             <a href="#" onclick="switchTab('nhatky');return false;" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> Sản phẩm Kỹ thuật
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footerProducts">Sản phẩm Kỹ thuật</span>
                             </a>
                         </li>
                     </ul>
@@ -406,12 +406,12 @@
                 <!-- Cột 3: Liên hệ -->
                 <div class="space-y-4">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <i class="fa-solid fa-location-dot"></i> LIÊN HỆ
+                        <i class="fa-solid fa-location-dot"></i> <span data-i18n="footerContact">LIÊN HỆ</span>
                     </h4>
                     <ul class="space-y-2.5 text-sm text-slate-300">
                         <li class="flex items-start gap-2.5">
                             <i class="fa-solid fa-building mt-1 text-slate-400"></i>
-                            <span>280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
+                            <span data-i18n="footerAddress">280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
                         </li>
                         <li class="flex items-center gap-2.5">
                             <i class="fa-solid fa-envelope text-slate-400"></i>
@@ -423,7 +423,7 @@
                 <!-- Cột 4: Mạng xã hội -->
                 <div class="space-y-4">
                     <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <i class="fa-solid fa-share-nodes"></i> MẠNG XÃ HỘI
+                        <i class="fa-solid fa-share-nodes"></i> <span data-i18n="footerSocial">MẠNG XÃ HỘI</span>
                     </h4>
                     <div>
                         <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" aria-label="Facebook CLB STEM THTH" class="w-10 h-10 rounded-lg flex items-center justify-center text-white transition hover:opacity-80" style="background:#1E293B">
@@ -433,7 +433,7 @@
                 </div>
             </div>
 
-            <div class="pt-6 text-sm text-slate-300">
+            <div class="pt-6 text-sm text-slate-300" data-i18n="footerCopyright">
                 © 2026 Câu Lạc Bộ STEM THTH ĐHSP. All rights reserved.
             </div>
         </div>
@@ -652,6 +652,16 @@
                 thBorrowDate: 'Ngày mượn', thReturnDate: 'Ngày trả (Dự kiến)', thStatus: 'Trạng thái',
                 thNote: 'Ghi chú khi trả', thProof: 'Minh chứng trả đồ', thAction: 'Thao tác',
                 noteTitle: 'Sổ Ghi Chú CLB', noteNew: 'Tạo Ghi Chú Mới',
+                footerBrand: 'CLB STEM THTH ĐHSP',
+                footerDesc: 'CLB STEM trường Trung học Thực hành Đại học Sư phạm - nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.',
+                footerExplore: 'KHÁM PHÁ',
+                footerHome: 'Trang chủ',
+                footerActivities: 'Hoạt động Gần Đây',
+                footerProducts: 'Sản phẩm Kỹ thuật',
+                footerContact: 'LIÊN HỆ',
+                footerAddress: '280 An Dương Vương, Phường Chợ Quán, TP. HCM',
+                footerSocial: 'MẠNG XÃ HỘI',
+                footerCopyright: '© 2026 Câu Lạc Bộ STEM THTH ĐHSP. All rights reserved.',
                 loginTitle: 'Nhắn gửi thông điệp', loginSub: 'Hãy gõ bất kì điều gì bạn muốn',
                 loginLabel: 'Chúc bạn có một ngày vui vẻ', loginPh: 'hé lô bạn có vui hong',
                 cancel: 'Hủy', confirm: 'Xác Nhận',
@@ -687,7 +697,7 @@
                 tabKho: 'Equipment', tabNhatky: 'Borrow Log', tabGhichu: 'Club Notes',
                 authIn: 'Send a message', authOut: 'Good luck',
                 heroTitle: 'Inventory & Notes',
-                syncLine: 'Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.',
+                syncLine: 'This is the equipment management website of THTH HNUE STEM Club. You can borrow or return equipment here; for any inquiries, please contact the Executive Board.',
                 lastUpdated: 'Last updated:', waiting: 'Waiting for data...',
                 statLoai: 'Equipment types', statMuon: 'Items currently borrowed', statTong: 'Total original quantity',
                 khoTitle: 'STEM Equipment List', searchPh: 'Search equipment...', addItem: 'Add Equipment',
@@ -697,6 +707,16 @@
                 thBorrowDate: 'Borrow date', thReturnDate: 'Return date (Expected)', thStatus: 'Status',
                 thNote: 'Return note', thProof: 'Return proof', thAction: 'Actions',
                 noteTitle: 'Club Notebook', noteNew: 'New Note',
+                footerBrand: 'THTH HNUE STEM CLUB',
+                footerDesc: 'STEM Club of High School for Pedagogical Practice, Ho Chi Minh City University of Education - igniting students’ passion for science and technology innovation.',
+                footerExplore: 'EXPLORE',
+                footerHome: 'Home',
+                footerActivities: 'Recent Activities',
+                footerProducts: 'Engineering Products',
+                footerContact: 'CONTACT',
+                footerAddress: '280 An Duong Vuong, Cho Quan Ward, Ho Chi Minh City',
+                footerSocial: 'SOCIAL MEDIA',
+                footerCopyright: '© 2026 THTH HNUE STEM Club. All rights reserved.',
                 loginTitle: 'Send a message', loginSub: 'Type anything you want',
                 loginLabel: 'Have a nice day', loginPh: 'hello, are you happy?',
                 cancel: 'Cancel', confirm: 'Confirm',
