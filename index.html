@@ -201,7 +201,7 @@
         .row-line > tr:hover { background: rgba(27,38,50,.04); }
     </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen flex flex-col">
 
     <!-- THANH ĐIỀU HƯỚNG -->
     <header class="topnav">
@@ -243,7 +243,7 @@
         </div>
     </header>
 
-    <div class="max-w-7xl mx-auto px-4 md:px-8 pb-12 space-y-10">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 pb-12 space-y-10 flex-1 w-full">
 
         <!-- HERO -->
         <section class="pt-12 md:pt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -252,7 +252,7 @@
                 <h1 class="hero-title text-5xl md:text-6xl" data-i18n="heroTitle">Quản Lý Kho & Ghi Chú</h1>
                 <p class="hero-soft text-lg md:text-xl leading-relaxed flex items-start gap-2">
                     <i class="fa-solid fa-bolt accent mt-1.5"></i>
-                    <span data-i18n="syncLine">Đồng bộ thời gian thực (Firebase Realtime DB)</span>
+                    <span data-i18n="syncLine">Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.</span>
                 </p>
                 <div class="flex flex-wrap gap-3 pt-2">
                     <button onclick="switchTab('kho')" class="btn-light">
@@ -262,16 +262,8 @@
                 </div>
             </div>
 
-            <div class="card-bg rounded-2xl p-8 space-y-3">
-                <div class="flex items-center gap-2 text-sm font-semibold link-c">
-                    <i class="fa-solid fa-clock"></i>
-                    <span data-i18n="lastUpdated">Cập nhật lần cuối:</span>
-                </div>
-                <span id="last-updated-time" class="block text-2xl md:text-3xl font-bold">Chờ dữ liệu...</span>
-                <p class="text-sm muted flex items-center gap-2">
-                    <i class="fa-solid fa-bolt link-c"></i>
-                    <span data-i18n="syncLine">Đồng bộ thời gian thực (Firebase Realtime DB)</span>
-                </p>
+            <div class="card-bg rounded-2xl overflow-hidden flex items-center justify-center">
+                <img src="./CLB.jpg" alt="CLB STEM THTH ĐHSP" class="w-full h-full max-h-80 object-cover">
             </div>
         </section>
 
@@ -369,6 +361,83 @@
         </main>
 
     </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t" style="background:#050B16;color:#F8FAFC;border-color:rgba(255,255,255,0.08)">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-12 pb-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b" style="border-color:rgba(255,255,255,0.08)">
+                <!-- Cột 1: Logo & Giới thiệu -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
+                            <img src="./STEM_THTHDHSP_LOGO.png" alt="STEM THTH Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
+                        </div>
+                        <span class="brand-font text-xl text-white tracking-wide">CLB STEM THTH ĐHSP</span>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        CLB STEM trường Trung học Thực hành Đại học Sư phạm - nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.
+                    </p>
+                </div>
+
+                <!-- Cột 2: Khám phá -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-compass"></i> KHÁM PHÁ
+                    </h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li>
+                            <a href="#" onclick="switchTab('kho');window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-white transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i> Trang chủ
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="switchTab('kho');return false;" class="hover:text-white transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i> Hoạt động Gần Đây
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" onclick="switchTab('nhatky');return false;" class="hover:text-white transition flex items-center gap-2">
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i> Sản phẩm Kỹ thuật
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Liên hệ -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-location-dot"></i> LIÊN HỆ
+                    </h4>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-building mt-1 text-slate-400"></i>
+                            <span>280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope text-slate-400"></i>
+                            <a href="mailto:ththstem@hcmue.edu.vn" class="hover:text-white transition">ththstem@hcmue.edu.vn</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Mạng xã hội -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
+                        <i class="fa-solid fa-share-nodes"></i> MẠNG XÃ HỘI
+                    </h4>
+                    <div>
+                        <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" aria-label="Facebook CLB STEM THTH" class="w-10 h-10 rounded-lg flex items-center justify-center text-white transition hover:opacity-80" style="background:#1E293B">
+                            <i class="fa-brands fa-facebook-f text-base"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 text-sm text-slate-300">
+                © 2026 Câu Lạc Bộ STEM THTH ĐHSP. All rights reserved.
+            </div>
+        </div>
+    </footer>
 
     <!-- MODAL ĐĂNG NHẬP (giao diện trá hình) -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
@@ -573,7 +642,7 @@
                 tabKho: 'Kho Thiết Bị', tabNhatky: 'Nhật Ký Mượn Trả', tabGhichu: 'Ghi Chú CLB',
                 authIn: 'Nhắn gửi thông điệp', authOut: 'Chúc bạn may mắn',
                 heroTitle: 'Quản Lý Kho & Ghi Chú',
-                syncLine: 'Đồng bộ thời gian thực (Firebase Realtime DB)',
+                syncLine: 'Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.',
                 lastUpdated: 'Cập nhật lần cuối:', waiting: 'Chờ dữ liệu...',
                 statLoai: 'Tổng loại dụng cụ', statMuon: 'Số lượng đồ đang mượn', statTong: 'Tổng số lượng thiết bị gốc',
                 khoTitle: 'Danh Sách Dụng Cụ STEM', searchPh: 'Tìm tên thiết bị...', addItem: 'Thêm Dụng Cụ',
@@ -618,7 +687,7 @@
                 tabKho: 'Equipment', tabNhatky: 'Borrow Log', tabGhichu: 'Club Notes',
                 authIn: 'Send a message', authOut: 'Good luck',
                 heroTitle: 'Inventory & Notes',
-                syncLine: 'Realtime sync (Firebase Realtime DB)',
+                syncLine: 'Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.',
                 lastUpdated: 'Last updated:', waiting: 'Waiting for data...',
                 statLoai: 'Equipment types', statMuon: 'Items currently borrowed', statTong: 'Total original quantity',
                 khoTitle: 'STEM Equipment List', searchPh: 'Search equipment...', addItem: 'Add Equipment',
@@ -680,7 +749,8 @@
             document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
             document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
             document.getElementById('lang-label').innerText = lang === 'vi' ? 'VI' : 'EN';
-            document.getElementById('last-updated-time').innerText = lastUpdated || t('waiting');
+            const lastUpdatedEl = document.getElementById('last-updated-time');
+            if (lastUpdatedEl) lastUpdatedEl.innerText = lastUpdated || t('waiting');
             document.getElementById('admin-auth-text').innerText = isAdmin ? t('authOut') : t('authIn');
             document.getElementById('toggle-label').innerText = document.getElementById('return-toggle-status').checked ? t('stReturned') : t('stBorrowing');
             document.getElementById('note-modal-title').innerText = document.getElementById('note-id').value ? t('noteModalEdit') : t('noteModalAdd');
@@ -723,7 +793,8 @@
             lastUpdated = data.lastUpdated || getFormattedDateTime();
 
             syncBorrowedCount();
-            document.getElementById('last-updated-time').innerText = lastUpdated;
+            const lastUpdatedEl = document.getElementById('last-updated-time');
+            if (lastUpdatedEl) lastUpdatedEl.innerText = lastUpdated;
 
             renderItems();
             renderLogs();
