@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CLB STEM THTH | Quản Lý Kho & Ghi Chú (Realtime)</title>
-    
+
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="./STEM_THTHDHSP_LOGO.png">
 
@@ -13,142 +12,291 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Font Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,800&display=swap" rel="stylesheet">
     <style>
+        :root, [data-theme="dark"] {
+            --bg: #223a6b;
+            --nav: #0b0b0f;
+            --nav-text: #cbd5e1;
+            --nav-strong: #ffffff;
+            --nav-line: rgba(255,255,255,.14);
+            --on-bg: #ffffff;
+            --on-bg-soft: #c3d0ee;
+            --on-bg-line: rgba(255,255,255,.18);
+            --card: #f5efe0;
+            --ink: #14213d;
+            --ink-soft: #5b6478;
+            --line: #ddd4bd;
+            --field: #ffffff;
+            --btn: #0b0b0f;
+            --btn-text: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,.35);
+        }
+        [data-theme="light"] {
+            --bg: #f3efe4;
+            --nav: #ffffff;
+            --nav-text: #475569;
+            --nav-strong: #0b0b0f;
+            --nav-line: rgba(0,0,0,.12);
+            --on-bg: #14213d;
+            --on-bg-soft: #4b5878;
+            --on-bg-line: rgba(20,33,61,.18);
+            --card: #ffffff;
+            --ink: #14213d;
+            --ink-soft: #64708a;
+            --line: #e4e0d2;
+            --field: #faf8f2;
+            --btn: #223a6b;
+            --btn-text: #ffffff;
+            --shadow: 0 10px 30px rgba(34,58,107,.15);
+        }
+        html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0b1120;
-            color: #f8fafc;
+            background-color: var(--bg);
+            color: var(--on-bg);
+            transition: background-color .25s, color .25s;
         }
+        .brand-font { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; }
+
+        /* NAVBAR */
+        .topnav {
+            background: var(--nav);
+            border-bottom: 1px solid var(--nav-line);
+            position: sticky; top: 0; z-index: 40;
+        }
+        .nav-link {
+            color: var(--nav-text);
+            padding: .5rem .85rem;
+            border-radius: .6rem;
+            font-size: .95rem; font-weight: 500;
+            transition: color .2s, background .2s;
+            display: inline-flex; align-items: center; gap: .5rem;
+            position: relative;
+        }
+        .nav-link:hover { color: var(--nav-strong); }
+        .nav-link.active { color: var(--nav-strong); background: var(--nav-line); }
+        .nav-btn {
+            color: var(--nav-strong);
+            border: 1px solid var(--nav-line);
+            padding: .55rem 1rem;
+            border-radius: .6rem;
+            font-size: .9rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: .45rem;
+            transition: background .2s;
+        }
+        .nav-btn:hover { background: var(--nav-line); }
+        .nav-icon-btn {
+            width: 2.4rem; height: 2.4rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: var(--nav-strong);
+            border: 1px solid var(--nav-line);
+            border-radius: .6rem;
+            font-size: .8rem; font-weight: 700;
+            transition: background .2s;
+        }
+        .nav-icon-btn:hover { background: var(--nav-line); }
+
+        /* HERO */
+        .hero-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--on-bg); }
+        .hero-soft { color: var(--on-bg-soft); }
+        .btn-light {
+            background: #ffffff; color: #14213d; font-weight: 600;
+            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
+            display: inline-flex; align-items: center; gap: .6rem;
+            transition: transform .2s, box-shadow .2s;
+        }
+        [data-theme="light"] .btn-light { background: #223a6b; color: #fff; }
+        .btn-light:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+        .btn-outline {
+            border: 1px solid var(--on-bg-line); color: var(--on-bg); font-weight: 600;
+            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
+            transition: background .2s;
+        }
+        .btn-outline:hover { background: var(--on-bg-line); }
+        .stat-row { border-top: 1px solid var(--on-bg-line); }
+        .stat-num { font-size: 3rem; font-weight: 600; line-height: 1; color: var(--on-bg); }
+        .stat-lbl { color: var(--on-bg-soft); font-size: 1.05rem; margin-top: .6rem; }
+
+        /* CARDS */
         .card-bg {
-            background-color: #111827;
-            border: 1px solid #1f2937;
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
         }
-        .header-sticky-bg {
-            background-color: rgba(17, 24, 39, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(31, 41, 55, 0.8);
+        .muted { color: var(--ink-soft); }
+        .lbl { display: block; font-size: .75rem; color: var(--ink-soft); font-weight: 500; margin-bottom: .35rem; }
+        .field {
+            width: 100%;
+            background: var(--field);
+            border: 1px solid var(--line);
+            color: var(--ink);
+            border-radius: .75rem;
+            padding: .6rem 1rem;
+            font-size: .875rem;
+            outline: none;
+            transition: border-color .2s;
         }
-        .custom-blue {
-            background-color: #02a9e2;
+        .field:focus { border-color: #2563eb; }
+        .field::placeholder { color: #9aa3b5; }
+        .btn-primary {
+            background: var(--btn); color: var(--btn-text);
+            font-weight: 600; border-radius: .75rem;
+            transition: transform .2s, opacity .2s;
         }
-        .custom-blue:hover {
-            background-color: #028ac0;
+        .btn-primary:hover { transform: scale(1.02); opacity: .92; }
+        .btn-ghost {
+            background: transparent; color: var(--ink);
+            border: 1px solid var(--line);
+            font-weight: 500; border-radius: .75rem;
+            transition: background .2s;
         }
-        .tab-active {
-            background-color: #2563eb;
-            color: #ffffff;
+        .btn-ghost:hover { background: rgba(0,0,0,.05); }
+        .btn-disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; border-radius: .75rem; font-weight: 600; }
+
+        /* CHIPS */
+        .chip {
+            padding: .4rem 1rem; border-radius: 9999px; font-size: .75rem; font-weight: 600;
+            border: 1px solid var(--on-bg-line); color: var(--on-bg-soft);
+            transition: all .2s;
         }
+        .chip:hover { color: var(--on-bg); }
+        .chip.active { background: #ffffff; color: #14213d; border-color: #ffffff; }
+        [data-theme="light"] .chip.active { background: #223a6b; color: #fff; border-color: #223a6b; }
+
+        /* SEARCH */
+        .search-field {
+            background: transparent; border: 1px solid var(--on-bg-line); color: var(--on-bg);
+            border-radius: .6rem; padding: .6rem 1rem .6rem 2.5rem; font-size: .875rem; width: 100%; outline: none;
+        }
+        .search-field::placeholder { color: var(--on-bg-soft); }
+        .search-field:focus { border-color: var(--on-bg); }
+
+        .section-title { color: var(--on-bg); }
+        .table-head { background: rgba(0,0,0,.04); color: var(--ink-soft); border-bottom: 1px solid var(--line); }
+        .row-line > tr { border-bottom: 1px solid var(--line); }
+        .row-line > tr:hover { background: rgba(0,0,0,.03); }
     </style>
 </head>
-<body class="p-4 md:p-8 min-h-screen">
+<body class="min-h-screen">
 
-    <div class="max-w-7xl mx-auto space-y-6">
-
-        <!-- HEADER CỐ ĐỊNH (STICKY NAVBAR) -->
-        <header class="header-sticky-bg rounded-2xl p-4 flex flex-col lg:flex-row justify-between items-center gap-4 sticky top-4 z-40 shadow-2xl transition-all">
+    <!-- THANH ĐIỀU HƯỚNG -->
+    <header class="topnav">
+        <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
             <div class="flex items-center gap-3">
-                <!-- LOGO CLB -->
-                <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center overflow-hidden shadow-md shrink-0">
+                <div class="w-10 h-10 rounded-lg bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
                     <img src="./STEM_THTHDHSP_LOGO.png" alt="STEM THTH Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
                 </div>
-                <div>
-                    <h1 class="text-xl md:text-2xl font-bold tracking-tight text-blue-400">CLB STEM THTH – ĐHSP</h1>
-                    <p class="text-[10px] text-cyan-400 font-medium flex items-center gap-1">
-                        <i class="fa-solid fa-bolt text-amber-400"></i>
-                        <span>Đồng bộ thời gian thực (Firebase Realtime DB)</span>
-                    </p>
-                    <p class="text-[11px] text-emerald-400 font-semibold mt-0.5 flex items-center gap-1">
-                        <i class="fa-solid fa-clock"></i>
-                        <span>Cập nhật lần cuối: <span id="last-updated-time" class="text-white font-bold">Chờ dữ liệu...</span></span>
-                    </p>
-                </div>
+                <span class="brand-font text-2xl" style="color:var(--nav-strong)">CLB STEM THTH</span>
             </div>
-            
-            <!-- NAVIGATION TABS & ADMIN BUTTON -->
-            <div class="flex items-center gap-3 flex-wrap justify-center">
-                <div class="flex bg-slate-900/90 p-1.5 rounded-xl border border-slate-800 flex-wrap justify-center gap-1">
-                    <button onclick="switchTab('kho')" id="btn-kho" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 tab-active flex items-center gap-2">
-                        <i class="fa-solid fa-boxes-stacked"></i> Kho Thiết Bị
-                    </button>
-                    <button onclick="switchTab('nhatky')" id="btn-nhatky" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-clipboard-list"></i> Nhật Ký Mượn Trả
-                    </button>
-                    <button onclick="switchTab('ghichu')" id="btn-ghichu" class="px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white flex items-center gap-2 relative">
-                        <i class="fa-solid fa-note-sticky"></i> Ghi Chú CLB
-                        <i id="lock-icon-ghichu" class="fa-solid fa-lock text-xs text-amber-400 ml-1"></i>
-                    </button>
-                </div>
 
-                <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT ADMIN -->
-                <button id="btn-admin-auth" onclick="toggleAdminLogin()" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-key"></i> <span id="admin-auth-text">Đăng nhập Admin</span>
+            <nav class="flex items-center gap-1 flex-wrap justify-center">
+                <button onclick="switchTab('kho')" id="btn-kho" class="nav-link active">
+                    <i class="fa-solid fa-boxes-stacked"></i> <span data-i18n="tabKho">Kho Thiết Bị</span>
+                </button>
+                <button onclick="switchTab('nhatky')" id="btn-nhatky" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list"></i> <span data-i18n="tabNhatky">Nhật Ký Mượn Trả</span>
+                </button>
+                <button onclick="switchTab('ghichu')" id="btn-ghichu" class="nav-link">
+                    <i class="fa-solid fa-note-sticky"></i> <span data-i18n="tabGhichu">Ghi Chú CLB</span>
+                    <i id="lock-icon-ghichu" class="fa-solid fa-lock text-xs text-amber-400 ml-1"></i>
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <!-- NÚT SONG NGỮ -->
+                <button id="btn-lang" onclick="toggleLang()" class="nav-icon-btn" title="Language / Ngôn ngữ" style="width:auto;padding:0 .7rem;gap:.4rem;">
+                    <i class="fa-solid fa-globe"></i> <span id="lang-label">VI</span>
+                </button>
+                <!-- NÚT SÁNG / TỐI -->
+                <button id="btn-theme" onclick="toggleTheme()" class="nav-icon-btn" title="Theme">
+                    <i id="theme-icon" class="fa-solid fa-sun"></i>
+                </button>
+                <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT ADMIN (trá hình) -->
+                <button id="btn-admin-auth" onclick="toggleAdminLogin()" class="nav-btn">
+                    <i class="fa-solid fa-paper-plane"></i> <span id="admin-auth-text">Nhắn gửi thông điệp</span>
                 </button>
             </div>
-        </header>
-
-        <!-- STAT CARDS -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="card-bg rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-blue-500/10 text-blue-500 flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-cubes"></i>
-                </div>
-                <div>
-                    <span id="stat-loai" class="text-3xl font-bold block">0</span>
-                    <span class="text-xs text-slate-400">Tổng loại dụng cụ</span>
-                </div>
-            </div>
-
-            <div class="card-bg rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-hand-holding"></i>
-                </div>
-                <div>
-                    <span id="stat-muon" class="text-3xl font-bold block">0</span>
-                    <span class="text-xs text-slate-400">Số lượng đồ đang mượn</span>
-                </div>
-            </div>
-
-            <div class="card-bg rounded-2xl p-5 flex items-center gap-4">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-2xl">
-                    <i class="fa-solid fa-layer-group"></i>
-                </div>
-                <div>
-                    <span id="stat-tong" class="text-3xl font-bold block">0</span>
-                    <span class="text-xs text-slate-400">Tổng số lượng thiết bị gốc</span>
-                </div>
-            </div>
         </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 pb-12 space-y-10">
+
+        <!-- HERO -->
+        <section class="pt-12 md:pt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            <div class="space-y-6">
+                <p class="hero-soft text-base md:text-lg">CLB STEM THTH – ĐHSP</p>
+                <h1 class="hero-title text-5xl md:text-6xl" data-i18n="heroTitle">Quản Lý Kho & Ghi Chú</h1>
+                <p class="hero-soft text-lg md:text-xl leading-relaxed flex items-start gap-2">
+                    <i class="fa-solid fa-bolt text-amber-400 mt-1.5"></i>
+                    <span data-i18n="syncLine">Đồng bộ thời gian thực (Firebase Realtime DB)</span>
+                </p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                    <button onclick="switchTab('kho')" class="btn-light">
+                        <span data-i18n="tabKho">Kho Thiết Bị</span> <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                    <button onclick="switchTab('nhatky')" class="btn-outline" data-i18n="tabNhatky">Nhật Ký Mượn Trả</button>
+                </div>
+            </div>
+
+            <div class="card-bg rounded-2xl p-8 space-y-3">
+                <div class="flex items-center gap-2 text-sm font-semibold" style="color:#047857">
+                    <i class="fa-solid fa-clock"></i>
+                    <span data-i18n="lastUpdated">Cập nhật lần cuối:</span>
+                </div>
+                <span id="last-updated-time" class="block text-2xl md:text-3xl font-bold">Chờ dữ liệu...</span>
+                <p class="text-sm muted flex items-center gap-2">
+                    <i class="fa-solid fa-bolt text-amber-500"></i>
+                    <span data-i18n="syncLine">Đồng bộ thời gian thực (Firebase Realtime DB)</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- STAT -->
+        <section class="stat-row pt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+            <div>
+                <span id="stat-loai" class="stat-num block">0</span>
+                <span class="stat-lbl block" data-i18n="statLoai">Tổng loại dụng cụ</span>
+            </div>
+            <div>
+                <span id="stat-muon" class="stat-num block">0</span>
+                <span class="stat-lbl block" data-i18n="statMuon">Số lượng đồ đang mượn</span>
+            </div>
+            <div>
+                <span id="stat-tong" class="stat-num block">0</span>
+                <span class="stat-lbl block" data-i18n="statTong">Tổng số lượng thiết bị gốc</span>
+            </div>
+        </section>
 
         <!-- TAB 1: KHO THIẾT BỊ -->
         <main id="tab-kho" class="space-y-6">
             <div class="flex flex-col lg:flex-row justify-between gap-4 items-stretch lg:items-center">
-                <div class="flex items-center gap-2 text-xl font-bold">
-                    <i class="fa-solid fa-warehouse text-blue-400"></i>
-                    <h2>Danh Sách Dụng Cụ STEM</h2>
+                <div class="flex items-center gap-2 text-2xl font-bold section-title">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <h2 data-i18n="khoTitle">Danh Sách Dụng Cụ STEM</h2>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3">
                     <div class="relative flex-1 md:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
-                        <input type="text" id="search-input" oninput="renderItems()" placeholder="Tìm tên thiết bị..." class="w-full pl-10 pr-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm focus:outline-none focus:border-blue-500 transition">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2" style="color:var(--on-bg-soft)"></i>
+                        <input type="text" id="search-input" oninput="renderItems()" data-i18n-ph="searchPh" placeholder="Tìm tên thiết bị..." class="search-field">
                     </div>
                     <!-- NÚT THÊM DỤNG CỤ (CHỈ CHO ADMIN) -->
-                    <button id="btn-add-item" onclick="openModal('add-modal')" class="hidden custom-blue text-white px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 shadow-lg shadow-cyan-500/20 hover:scale-105 transition-all duration-200">
-                        <i class="fa-solid fa-plus"></i> Thêm Dụng Cụ
+                    <button id="btn-add-item" onclick="openModal('add-modal')" class="hidden btn-light !py-2.5 !px-4 !text-sm">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="addItem">Thêm Dụng Cụ</span>
                     </button>
                 </div>
             </div>
 
             <!-- Filter Badges -->
             <div id="filter-container" class="flex flex-wrap gap-2">
-                <button onclick="setFilter('all')" id="filter-all" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white transition">Tất cả</button>
-                <button onclick="setFilter('available')" id="filter-available" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition">Sẵn sàng cho mượn</button>
-                <button onclick="setFilter('out')" id="filter-out" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition">Đã mượn hết</button>
-                <button onclick="setFilter('fixed')" id="filter-fixed" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition">Cố định</button>
-                <button onclick="setFilter('broken')" id="filter-broken" class="px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition">Đang sửa chữa</button>
+                <button onclick="setFilter('all')" id="filter-all" class="chip active" data-i18n="fAll">Tất cả</button>
+                <button onclick="setFilter('available')" id="filter-available" class="chip" data-i18n="fAvail">Sẵn sàng cho mượn</button>
+                <button onclick="setFilter('out')" id="filter-out" class="chip" data-i18n="fOut">Đã mượn hết</button>
+                <button onclick="setFilter('fixed')" id="filter-fixed" class="chip" data-i18n="fFixed">Cố định</button>
+                <button onclick="setFilter('broken')" id="filter-broken" class="chip" data-i18n="fBroken">Đang sửa chữa</button>
             </div>
 
             <!-- Product Grid -->
@@ -157,29 +305,29 @@
 
         <!-- TAB 2: NHẬT KÝ MƯỢN TRẢ -->
         <main id="tab-nhatky" class="space-y-6 hidden">
-            <div class="flex items-center gap-2 text-xl font-bold">
-                <i class="fa-solid fa-id-card text-blue-400"></i>
-                <h2>Theo Dõi Mượn & Trả</h2>
+            <div class="flex items-center gap-2 text-2xl font-bold section-title">
+                <i class="fa-solid fa-id-card"></i>
+                <h2 data-i18n="logTitle">Theo Dõi Mượn & Trả</h2>
             </div>
 
             <div class="card-bg rounded-2xl overflow-x-auto">
                 <table class="w-full text-left text-sm whitespace-nowrap">
-                    <thead class="bg-slate-900/50 text-slate-400 uppercase text-xs border-b border-slate-800">
+                    <thead class="table-head uppercase text-xs">
                         <tr>
-                            <th class="p-4">Họ và tên</th>
-                            <th class="p-4">Lớp</th>
-                            <th class="p-4">Món đồ mượn</th>
-                            <th class="p-4">Số lượng</th>
-                            <th class="p-4">Mục đích mượn</th>
-                            <th class="p-4">Ngày mượn</th>
-                            <th class="p-4">Ngày trả (Dự kiến)</th>
-                            <th class="p-4">Trạng thái</th>
-                            <th class="p-4">Ghi chú khi trả</th>
-                            <th class="p-4">Minh chứng trả đồ</th>
-                            <th class="p-4 text-center admin-only-col hidden">Thao tác</th>
+                            <th class="p-4" data-i18n="thName">Họ và tên</th>
+                            <th class="p-4" data-i18n="thClass">Lớp</th>
+                            <th class="p-4" data-i18n="thItem">Món đồ mượn</th>
+                            <th class="p-4" data-i18n="thQty">Số lượng</th>
+                            <th class="p-4" data-i18n="thPurpose">Mục đích mượn</th>
+                            <th class="p-4" data-i18n="thBorrowDate">Ngày mượn</th>
+                            <th class="p-4" data-i18n="thReturnDate">Ngày trả (Dự kiến)</th>
+                            <th class="p-4" data-i18n="thStatus">Trạng thái</th>
+                            <th class="p-4" data-i18n="thNote">Ghi chú khi trả</th>
+                            <th class="p-4" data-i18n="thProof">Minh chứng trả đồ</th>
+                            <th class="p-4 text-center admin-only-col hidden" data-i18n="thAction">Thao tác</th>
                         </tr>
                     </thead>
-                    <tbody id="logs-table-body" class="divide-y divide-slate-800"></tbody>
+                    <tbody id="logs-table-body" class="row-line"></tbody>
                 </table>
             </div>
         </main>
@@ -187,12 +335,12 @@
         <!-- TAB 3: GHI CHÚ CLB -->
         <main id="tab-ghichu" class="space-y-6 hidden">
             <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div class="flex items-center gap-2 text-xl font-bold">
+                <div class="flex items-center gap-2 text-2xl font-bold section-title">
                     <i class="fa-solid fa-note-sticky text-amber-400"></i>
-                    <h2>Sổ Ghi Chú CLB</h2>
+                    <h2 data-i18n="noteTitle">Sổ Ghi Chú CLB</h2>
                 </div>
-                <button onclick="openNoteModal()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 shadow-lg shadow-amber-500/20 hover:scale-105 transition-all">
-                    <i class="fa-solid fa-plus"></i> Tạo Ghi Chú Mới
+                <button onclick="openNoteModal()" class="btn-light !py-2.5 !px-4 !text-sm">
+                    <i class="fa-solid fa-plus"></i> <span data-i18n="noteNew">Tạo Ghi Chú Mới</span>
                 </button>
             </div>
 
@@ -201,26 +349,26 @@
 
     </div>
 
-    <!-- MODAL ĐĂNG NHẬP ADMIN -->
+    <!-- MODAL ĐĂNG NHẬP ADMIN (giao diện trá hình) -->
     <div id="admin-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-sm rounded-2xl p-6 space-y-4 border border-amber-500/40 shadow-2xl relative">
+        <div class="card-bg w-full max-w-sm rounded-2xl p-6 space-y-4 relative">
             <div class="text-center">
-                <div class="w-12 h-12 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl border border-amber-500/20">
-                    <i class="fa-solid fa-user-shield"></i>
+                <div class="w-12 h-12 bg-amber-500/15 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl border border-amber-500/30">
+                    <i class="fa-solid fa-paper-plane"></i>
                 </div>
-                <h3 class="text-lg font-bold text-white">Đăng Nhập Admin</h3>
-                <p class="text-xs text-slate-400">Dành cho Ban Chủ Nhiệm CLB STEM THTH</p>
+                <h3 class="text-lg font-bold" data-i18n="loginTitle">Nhắn gửi thông điệp</h3>
+                <p class="text-xs muted" data-i18n="loginSub">Hãy gõ bất kì điều gì bạn muốn</p>
             </div>
-            
+
             <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Nhập Mã PIN Admin</label>
-                    <input type="password" id="admin-pin-input" required placeholder="Mã PIN bảo mật..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500 text-amber-300 font-mono tracking-wider">
+                    <label class="lbl" data-i18n="loginLabel">Chúc bạn có một ngày vui vẻ</label>
+                    <input type="password" id="admin-pin-input" required data-i18n-ph="loginPh" placeholder="hé lô bạn có vui hong" class="field font-mono tracking-wider">
                 </div>
 
                 <div class="flex gap-3">
-                    <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2 rounded-xl text-xs transition">Hủy</button>
-                    <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-medium py-2 rounded-xl text-xs shadow-lg shadow-amber-500/20 transition">Xác Nhận</button>
+                    <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 btn-ghost py-2 text-xs" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="flex-1 btn-primary py-2 text-xs" data-i18n="confirm">Xác Nhận</button>
                 </div>
             </form>
         </div>
@@ -228,38 +376,38 @@
 
     <!-- MODAL THÊM DỤNG CỤ -->
     <div id="add-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 border border-slate-700 shadow-2xl relative">
-            <h3 class="text-xl font-bold text-white">Thêm Thiết Bị STEM Mới</h3>
+        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 relative">
+            <h3 class="text-xl font-bold" data-i18n="addTitle">Thêm Thiết Bị STEM Mới</h3>
             <form id="add-form" onsubmit="handleAddItem(event)" class="space-y-4">
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Tên thiết bị / dụng cụ</label>
-                    <input type="text" id="item-name" required placeholder="Ví dụ: Máy in 3D Creality..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label class="lbl" data-i18n="addName">Tên thiết bị / dụng cụ</label>
+                    <input type="text" id="item-name" required data-i18n-ph="addNamePh" placeholder="Ví dụ: Máy in 3D Creality..." class="field">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Tổng (Tối thiểu 1)</label>
-                    <input type="number" id="item-qty" min="1" value="1" required class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label class="lbl" data-i18n="addQty">Tổng (Tối thiểu 1)</label>
+                    <input type="number" id="item-qty" min="1" value="1" required class="field">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Trạng thái ban đầu</label>
-                    <select id="item-status" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
-                        <option value="Cho mượn">Cho mượn</option>
-                        <option value="Cố định">Cố định (Không mượn)</option>
-                        <option value="Đang hư / Cần sửa chữa">Đang hư / Cần sửa chữa</option>
+                    <label class="lbl" data-i18n="addStatus">Trạng thái ban đầu</label>
+                    <select id="item-status" class="field">
+                        <option value="Cho mượn" data-i18n="optLend">Cho mượn</option>
+                        <option value="Cố định" data-i18n="optFixed">Cố định (Không mượn)</option>
+                        <option value="Đang hư / Cần sửa chữa" data-i18n="optBroken">Đang hư / Cần sửa chữa</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Tải ảnh dụng cụ</label>
+                    <label class="lbl" data-i18n="addImg">Tải ảnh dụng cụ</label>
                     <div class="relative">
                         <input type="file" id="item-img-file" accept="image/*" onchange="previewImage(event)" class="hidden">
-                        <label for="item-img-file" class="w-full bg-slate-900/90 border border-dashed border-slate-700 hover:border-cyan-500 rounded-xl p-3 flex items-center justify-center gap-2 cursor-pointer text-slate-400 hover:text-white transition">
+                        <label for="item-img-file" class="w-full border border-dashed rounded-xl p-3 flex items-center justify-center gap-2 cursor-pointer muted hover:opacity-80 transition" style="border-color:var(--line);background:var(--field)">
                             <i class="fa-solid fa-cloud-arrow-up text-base"></i>
-                            <span id="file-label-text" class="text-xs truncate">Chọn tệp ảnh từ máy...</span>
+                            <span id="file-label-text" class="text-xs truncate" data-i18n="addImgPh">Chọn tệp ảnh từ máy...</span>
                         </label>
                     </div>
                 </div>
                 <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('add-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2.5 rounded-xl text-sm transition">Hủy</button>
-                    <button type="submit" class="flex-1 custom-blue text-white font-medium py-2.5 rounded-xl text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition">Thêm Vào Kho</button>
+                    <button type="button" onclick="closeModal('add-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="flex-1 btn-primary py-2.5 text-sm" data-i18n="addSubmit">Thêm Vào Kho</button>
                 </div>
             </form>
         </div>
@@ -267,40 +415,40 @@
 
     <!-- MODAL MƯỢN ĐỒ -->
     <div id="borrow-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-4 border border-slate-700 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
             <div>
-                <h3 class="text-xl font-bold text-white mb-1">Đăng Ký Mượn Dụng Cụ</h3>
-                <p id="borrow-item-title" class="text-xs font-semibold text-cyan-400">Mượn: ... (Tối đa mượn: 0)</p>
+                <h3 class="text-xl font-bold mb-1" data-i18n="borrowTitle">Đăng Ký Mượn Dụng Cụ</h3>
+                <p id="borrow-item-title" class="text-xs font-semibold" style="color:#0369a1">Mượn: ... (Tối đa mượn: 0)</p>
             </div>
             <form id="borrow-form" onsubmit="handleBorrowSubmit(event)" class="space-y-3.5">
                 <input type="hidden" id="borrow-item-id">
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1 font-medium">Họ và tên</label>
-                    <input type="text" id="borrow-name" required placeholder="Nhập Họ và tên..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label class="lbl" data-i18n="thName">Họ và tên</label>
+                    <input type="text" id="borrow-name" required data-i18n-ph="borrowNamePh" placeholder="Nhập Họ và tên..." class="field">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1 font-medium">Lớp</label>
-                    <input type="text" id="borrow-class" required placeholder="Vd: 10.1, 11A2..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label class="lbl" data-i18n="thClass">Lớp</label>
+                    <input type="text" id="borrow-class" required data-i18n-ph="borrowClassPh" placeholder="Vd: 10.1, 11A2..." class="field">
                 </div>
                 <div>
-                    <label id="borrow-max-label" class="block text-xs text-slate-400 mb-1 font-medium">Số lượng mượn (Tối đa: 0)</label>
-                    <input type="number" id="borrow-qty" min="1" value="1" required class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label id="borrow-max-label" class="lbl">Số lượng mượn (Tối đa: 0)</label>
+                    <input type="number" id="borrow-qty" min="1" value="1" required class="field">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1 font-medium">Mục đích mượn</label>
-                    <textarea id="borrow-purpose" rows="2" placeholder="Vd: Làm dự án xe dò đường..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-500 text-slate-200 resize-none"></textarea>
+                    <label class="lbl" data-i18n="thPurpose">Mục đích mượn</label>
+                    <textarea id="borrow-purpose" rows="2" data-i18n-ph="borrowPurposePh" placeholder="Vd: Làm dự án xe dò đường..." class="field resize-none"></textarea>
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1 font-medium">Ngày mượn (Hôm nay)</label>
-                    <input type="date" id="borrow-date" required class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label class="lbl" data-i18n="borrowDateLbl">Ngày mượn (Hôm nay)</label>
+                    <input type="date" id="borrow-date" required class="field">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1 font-medium">Ngày trả (Dự kiến)</label>
-                    <input type="date" id="borrow-return-date" required class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-cyan-500 text-slate-200">
+                    <label class="lbl" data-i18n="thReturnDate">Ngày trả (Dự kiến)</label>
+                    <input type="date" id="borrow-return-date" required class="field">
                 </div>
                 <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('borrow-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2.5 rounded-xl text-sm transition">Hủy</button>
-                    <button type="submit" class="flex-1 custom-blue text-white font-medium py-2.5 rounded-xl text-sm shadow-lg shadow-cyan-500/20 hover:scale-[1.02] transition">Xác Nhận Mượn</button>
+                    <button type="button" onclick="closeModal('borrow-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="flex-1 btn-primary py-2.5 text-sm" data-i18n="borrowSubmit">Xác Nhận Mượn</button>
                 </div>
             </form>
         </div>
@@ -308,43 +456,43 @@
 
     <!-- MODAL TRẢ ĐỒ -->
     <div id="return-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 border border-slate-700 shadow-2xl relative">
+        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 relative">
             <div>
-                <h3 class="text-xl font-bold text-white mb-1">Cập Nhật Trả Đồ</h3>
-                <p id="return-item-info" class="text-xs font-semibold text-cyan-400">Người mượn: ...</p>
+                <h3 class="text-xl font-bold mb-1" data-i18n="returnTitle">Cập Nhật Trả Đồ</h3>
+                <p id="return-item-info" class="text-xs font-semibold" style="color:#0369a1">Người mượn: ...</p>
             </div>
             <form id="return-form" onsubmit="handleReturnSubmit(event)" class="space-y-4">
                 <input type="hidden" id="return-log-id">
-                <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 flex items-center justify-between">
-                    <span class="text-xs font-medium text-slate-300">Trạng thái trả đồ:</span>
+                <div class="p-3.5 rounded-xl border flex items-center justify-between" style="background:var(--field);border-color:var(--line)">
+                    <span class="text-xs font-medium" data-i18n="returnStatusLbl">Trạng thái trả đồ:</span>
                     <label class="relative inline-flex items-center cursor-pointer">
                         <input type="checkbox" id="return-toggle-status" class="sr-only peer" onchange="toggleStatusText(this)">
-                        <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-                        <span id="toggle-label" class="ml-2.5 text-xs font-bold text-amber-400">Đang mượn</span>
+                        <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        <span id="toggle-label" class="ml-2.5 text-xs font-bold text-amber-600">Đang mượn</span>
                     </label>
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Tải ảnh minh chứng khi trả đồ</label>
+                    <label class="lbl" data-i18n="returnImgLbl">Tải ảnh minh chứng khi trả đồ</label>
                     <div class="relative">
                         <input type="file" id="return-img-file" accept="image/*" onchange="previewReturnImage(event)" class="hidden">
-                        <label for="return-img-file" class="w-full bg-slate-900/90 border border-dashed border-slate-700 hover:border-emerald-500 rounded-xl p-3 flex flex-col items-center justify-center gap-2 cursor-pointer text-slate-400 hover:text-white transition min-h-[100px]">
+                        <label for="return-img-file" class="w-full border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-2 cursor-pointer muted hover:opacity-80 transition min-h-[100px]" style="border-color:var(--line);background:var(--field)">
                             <div id="return-img-preview-box" class="hidden w-full h-28 mb-1 rounded-lg overflow-hidden">
                                 <img id="return-img-preview" src="" class="w-full h-full object-cover">
                             </div>
                             <div id="return-upload-placeholder" class="flex items-center gap-2">
-                                <i class="fa-solid fa-camera text-base text-emerald-400"></i>
-                                <span id="return-file-label" class="text-xs truncate">Chọn hoặc chụp ảnh...</span>
+                                <i class="fa-solid fa-camera text-base text-emerald-600"></i>
+                                <span id="return-file-label" class="text-xs truncate" data-i18n="returnImgPh">Chọn hoặc chụp ảnh...</span>
                             </div>
                         </label>
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Ghi chú tình trạng đồ</label>
-                    <textarea id="return-note" rows="2" placeholder="Ví dụ: Trả đủ dây cáp..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 text-slate-200 resize-none"></textarea>
+                    <label class="lbl" data-i18n="returnNoteLbl">Ghi chú tình trạng đồ</label>
+                    <textarea id="return-note" rows="2" data-i18n-ph="returnNotePh" placeholder="Ví dụ: Trả đủ dây cáp..." class="field resize-none"></textarea>
                 </div>
                 <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('return-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2.5 rounded-xl text-sm transition">Hủy</button>
-                    <button type="submit" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-2.5 rounded-xl text-sm shadow-lg shadow-emerald-500/20 hover:scale-[1.02] transition">Lưu Thay Đổi</button>
+                    <button type="button" onclick="closeModal('return-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl text-sm transition" data-i18n="saveChanges">Lưu Thay Đổi</button>
                 </div>
             </form>
         </div>
@@ -352,21 +500,21 @@
 
     <!-- MODAL GHI CHÚ -->
     <div id="note-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-lg rounded-2xl p-6 space-y-5 border border-slate-700 shadow-2xl relative">
-            <h3 id="note-modal-title" class="text-xl font-bold text-amber-400">Thêm Ghi Chú Mới</h3>
+        <div class="card-bg w-full max-w-lg rounded-2xl p-6 space-y-5 relative">
+            <h3 id="note-modal-title" class="text-xl font-bold" style="color:#b45309">Thêm Ghi Chú Mới</h3>
             <form id="note-form" onsubmit="handleSaveNote(event)" class="space-y-4">
                 <input type="hidden" id="note-id">
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Tiêu đề ghi chú</label>
-                    <input type="text" id="note-title" required placeholder="Ví dụ: Lịch họp ban chủ nhiệm..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500 text-slate-200">
+                    <label class="lbl" data-i18n="noteTitleLbl">Tiêu đề ghi chú</label>
+                    <input type="text" id="note-title" required data-i18n-ph="noteTitlePh" placeholder="Ví dụ: Lịch họp ban chủ nhiệm..." class="field">
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1.5 font-medium">Nội dung ghi chú</label>
-                    <textarea id="note-content" rows="6" required placeholder="Nhập nội dung chi tiết..." class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-amber-500 text-slate-200 resize-none"></textarea>
+                    <label class="lbl" data-i18n="noteContentLbl">Nội dung ghi chú</label>
+                    <textarea id="note-content" rows="6" required data-i18n-ph="noteContentPh" placeholder="Nhập nội dung chi tiết..." class="field resize-none"></textarea>
                 </div>
                 <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('note-modal')" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium py-2.5 rounded-xl text-sm transition">Hủy</button>
-                    <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-medium py-2.5 rounded-xl text-sm shadow-lg shadow-amber-500/20 hover:scale-[1.02] transition">Lưu Ghi Chú</button>
+                    <button type="button" onclick="closeModal('note-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl text-sm transition" data-i18n="noteSave">Lưu Ghi Chú</button>
                 </div>
             </form>
         </div>
@@ -387,7 +535,7 @@
 
         // HASH SHA-256 PIN ADMIN
         const ADMIN_PIN_HASH = "c6f79918cdb313adf1017aece79c61f17fb7ce934ed56a3deb0e7d1d4f1f502a";
-        
+
         let isAdmin = false;
         let items = [];
         let logs = [];
@@ -397,6 +545,136 @@
         let activeFilter = 'all';
         let selectedImgBase64 = null;
         let selectedReturnImgBase64 = null;
+
+        /* ================= SONG NGỮ (i18n) ================= */
+        const I18N = {
+            vi: {
+                tabKho: 'Kho Thiết Bị', tabNhatky: 'Nhật Ký Mượn Trả', tabGhichu: 'Ghi Chú CLB',
+                authIn: 'Nhắn gửi thông điệp', authOut: 'Đăng xuất Admin',
+                heroTitle: 'Quản Lý Kho & Ghi Chú',
+                syncLine: 'Đồng bộ thời gian thực (Firebase Realtime DB)',
+                lastUpdated: 'Cập nhật lần cuối:', waiting: 'Chờ dữ liệu...',
+                statLoai: 'Tổng loại dụng cụ', statMuon: 'Số lượng đồ đang mượn', statTong: 'Tổng số lượng thiết bị gốc',
+                khoTitle: 'Danh Sách Dụng Cụ STEM', searchPh: 'Tìm tên thiết bị...', addItem: 'Thêm Dụng Cụ',
+                fAll: 'Tất cả', fAvail: 'Sẵn sàng cho mượn', fOut: 'Đã mượn hết', fFixed: 'Cố định', fBroken: 'Đang sửa chữa',
+                logTitle: 'Theo Dõi Mượn & Trả',
+                thName: 'Họ và tên', thClass: 'Lớp', thItem: 'Món đồ mượn', thQty: 'Số lượng', thPurpose: 'Mục đích mượn',
+                thBorrowDate: 'Ngày mượn', thReturnDate: 'Ngày trả (Dự kiến)', thStatus: 'Trạng thái',
+                thNote: 'Ghi chú khi trả', thProof: 'Minh chứng trả đồ', thAction: 'Thao tác',
+                noteTitle: 'Sổ Ghi Chú CLB', noteNew: 'Tạo Ghi Chú Mới',
+                loginTitle: 'Nhắn gửi thông điệp', loginSub: 'Hãy gõ bất kì điều gì bạn muốn',
+                loginLabel: 'Chúc bạn có một ngày vui vẻ', loginPh: 'hé lô bạn có vui hong',
+                cancel: 'Hủy', confirm: 'Xác Nhận',
+                addTitle: 'Thêm Thiết Bị STEM Mới', addName: 'Tên thiết bị / dụng cụ', addNamePh: 'Ví dụ: Máy in 3D Creality...',
+                addQty: 'Tổng (Tối thiểu 1)', addStatus: 'Trạng thái ban đầu',
+                optLend: 'Cho mượn', optFixed: 'Cố định (Không mượn)', optBroken: 'Đang hư / Cần sửa chữa',
+                addImg: 'Tải ảnh dụng cụ', addImgPh: 'Chọn tệp ảnh từ máy...', addSubmit: 'Thêm Vào Kho',
+                borrowTitle: 'Đăng Ký Mượn Dụng Cụ', borrowNamePh: 'Nhập Họ và tên...', borrowClassPh: 'Vd: 10.1, 11A2...',
+                borrowPurposePh: 'Vd: Làm dự án xe dò đường...', borrowDateLbl: 'Ngày mượn (Hôm nay)', borrowSubmit: 'Xác Nhận Mượn',
+                returnTitle: 'Cập Nhật Trả Đồ', returnStatusLbl: 'Trạng thái trả đồ:',
+                returnImgLbl: 'Tải ảnh minh chứng khi trả đồ', returnImgPh: 'Chọn hoặc chụp ảnh...',
+                returnNoteLbl: 'Ghi chú tình trạng đồ', returnNotePh: 'Ví dụ: Trả đủ dây cáp...', saveChanges: 'Lưu Thay Đổi',
+                noteTitleLbl: 'Tiêu đề ghi chú', noteTitlePh: 'Ví dụ: Lịch họp ban chủ nhiệm...',
+                noteContentLbl: 'Nội dung ghi chú', noteContentPh: 'Nhập nội dung chi tiết...', noteSave: 'Lưu Ghi Chú',
+                noteModalAdd: 'Thêm Ghi Chú Mới', noteModalEdit: 'Chỉnh Sửa Ghi Chú',
+                stBorrowing: 'Đang mượn', stReturned: 'Đã trả',
+                badgeFixed: 'Cố định', badgeBroken: 'Đang sửa', badgeReady: 'Sẵn sàng', badgeOut: 'Đã mượn hết',
+                totalStock: 'Tổng kho:', borrowing: 'Đang mượn:', btnBorrow: 'Mượn Thiết Bị', btnNoBorrow: 'Không Thể Mượn',
+                noItems: 'Không tìm thấy thiết bị nào phù hợp!', noLogs: 'Chưa có dữ liệu mượn trả nào.', noNotes: 'Chưa có ghi chú nào trong sổ.',
+                viewImg: 'Xem ảnh', none: 'Không có', btnReturn: 'Trả', updated: 'Cập nhật:', unknown: 'Chưa rõ',
+                borrowItemTitle: (n, a) => `Mượn: ${n} (Sẵn có: ${a})`, borrowMax: (a) => `Số lượng mượn (Tối đa: ${a})`,
+                returnInfo: (b, n) => `Người mượn: ${b} (${n})`,
+                alLogout: 'Đã đăng xuất khỏi chế độ Admin!', alLoginOk: 'Đăng nhập Admin thành công!', alPinBad: 'Mã PIN không chính xác. Vui lòng thử lại!',
+                alNoteTab: 'Mục Ghi Chú yêu cầu quyền Admin để xem và chỉnh sửa!', alNoteAdmin: 'Bạn cần quyền Admin để thêm/sửa ghi chú!',
+                alQty: 'Số lượng vượt quá giới hạn sẵn có!',
+                cfDelItem: 'Bạn có chắc chắn muốn xóa dụng cụ này khỏi hệ thống?', cfDelLog: 'Bạn có chắc chắn muốn xóa dòng nhật ký này?',
+                cfDelNote: 'Bạn muốn xóa ghi chú này?'
+            },
+            en: {
+                tabKho: 'Equipment', tabNhatky: 'Borrow Log', tabGhichu: 'Club Notes',
+                authIn: 'Send a message', authOut: 'Log out Admin',
+                heroTitle: 'Inventory & Notes',
+                syncLine: 'Realtime sync (Firebase Realtime DB)',
+                lastUpdated: 'Last updated:', waiting: 'Waiting for data...',
+                statLoai: 'Equipment types', statMuon: 'Items currently borrowed', statTong: 'Total original quantity',
+                khoTitle: 'STEM Equipment List', searchPh: 'Search equipment...', addItem: 'Add Equipment',
+                fAll: 'All', fAvail: 'Available', fOut: 'All borrowed', fFixed: 'Fixed', fBroken: 'Under repair',
+                logTitle: 'Borrow & Return Tracking',
+                thName: 'Full name', thClass: 'Class', thItem: 'Item borrowed', thQty: 'Quantity', thPurpose: 'Purpose',
+                thBorrowDate: 'Borrow date', thReturnDate: 'Return date (Expected)', thStatus: 'Status',
+                thNote: 'Return note', thProof: 'Return proof', thAction: 'Actions',
+                noteTitle: 'Club Notebook', noteNew: 'New Note',
+                loginTitle: 'Send a message', loginSub: 'Type anything you want',
+                loginLabel: 'Have a nice day', loginPh: 'hello, are you happy?',
+                cancel: 'Cancel', confirm: 'Confirm',
+                addTitle: 'Add New STEM Equipment', addName: 'Equipment name', addNamePh: 'e.g. Creality 3D printer...',
+                addQty: 'Total (minimum 1)', addStatus: 'Initial status',
+                optLend: 'Available to borrow', optFixed: 'Fixed (not for loan)', optBroken: 'Broken / Needs repair',
+                addImg: 'Upload equipment photo', addImgPh: 'Choose an image file...', addSubmit: 'Add to Inventory',
+                borrowTitle: 'Borrow Equipment', borrowNamePh: 'Enter full name...', borrowClassPh: 'e.g. 10.1, 11A2...',
+                borrowPurposePh: 'e.g. Line-following car project...', borrowDateLbl: 'Borrow date (Today)', borrowSubmit: 'Confirm Borrow',
+                returnTitle: 'Update Return', returnStatusLbl: 'Return status:',
+                returnImgLbl: 'Upload return proof photo', returnImgPh: 'Choose or take a photo...',
+                returnNoteLbl: 'Condition note', returnNotePh: 'e.g. All cables returned...', saveChanges: 'Save Changes',
+                noteTitleLbl: 'Note title', noteTitlePh: 'e.g. Board meeting schedule...',
+                noteContentLbl: 'Note content', noteContentPh: 'Enter detailed content...', noteSave: 'Save Note',
+                noteModalAdd: 'Add New Note', noteModalEdit: 'Edit Note',
+                stBorrowing: 'Borrowing', stReturned: 'Returned',
+                badgeFixed: 'Fixed', badgeBroken: 'Repairing', badgeReady: 'Available', badgeOut: 'All borrowed',
+                totalStock: 'In stock:', borrowing: 'Borrowed:', btnBorrow: 'Borrow', btnNoBorrow: 'Unavailable',
+                noItems: 'No matching equipment found!', noLogs: 'No borrow/return records yet.', noNotes: 'No notes yet.',
+                viewImg: 'View photo', none: 'None', btnReturn: 'Return', updated: 'Updated:', unknown: 'Unknown',
+                borrowItemTitle: (n, a) => `Borrow: ${n} (Available: ${a})`, borrowMax: (a) => `Quantity (Max: ${a})`,
+                returnInfo: (b, n) => `Borrower: ${b} (${n})`,
+                alLogout: 'Logged out of Admin mode!', alLoginOk: 'Admin login successful!', alPinBad: 'Incorrect PIN. Please try again!',
+                alNoteTab: 'The Notes section requires Admin access!', alNoteAdmin: 'You need Admin access to add/edit notes!',
+                alQty: 'Quantity exceeds available stock!',
+                cfDelItem: 'Are you sure you want to delete this equipment?', cfDelLog: 'Are you sure you want to delete this log entry?',
+                cfDelNote: 'Delete this note?'
+            }
+        };
+        let lang = 'vi';
+        try { lang = localStorage.getItem('stem_lang') || 'vi'; } catch (e) {}
+        let theme = 'dark';
+        try { theme = localStorage.getItem('stem_theme') || 'dark'; } catch (e) {}
+
+        function t(key, ...args) {
+            const v = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.vi[key];
+            return typeof v === 'function' ? v(...args) : v;
+        }
+        function statusLabel(s) {
+            if (s === 'Đang mượn') return t('stBorrowing');
+            if (s === 'Đã trả') return t('stReturned');
+            return s;
+        }
+
+        function applyLang() {
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+            document.getElementById('lang-label').innerText = lang === 'vi' ? 'VI' : 'EN';
+            document.getElementById('last-updated-time').innerText = lastUpdated || t('waiting');
+            document.getElementById('admin-auth-text').innerText = isAdmin ? t('authOut') : t('authIn');
+            document.getElementById('toggle-label').innerText = document.getElementById('return-toggle-status').checked ? t('stReturned') : t('stBorrowing');
+            if (!document.getElementById('note-id').value) document.getElementById('note-modal-title').innerText = t('noteModalAdd');
+            else document.getElementById('note-modal-title').innerText = t('noteModalEdit');
+            renderItems(); renderLogs(); renderNotes();
+        }
+        window.toggleLang = function() {
+            lang = lang === 'vi' ? 'en' : 'vi';
+            try { localStorage.setItem('stem_lang', lang); } catch (e) {}
+            applyLang();
+        };
+
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', theme);
+            document.getElementById('theme-icon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        }
+        window.toggleTheme = function() {
+            theme = theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('stem_theme', theme); } catch (e) {}
+            applyTheme();
+        };
 
         // BĂM SHA-256
         async function hashPIN(pin) {
@@ -411,7 +689,7 @@
         const dbRef = ref(db, '/');
         onValue(dbRef, (snapshot) => {
             const data = snapshot.val() || {};
-            
+
             // Xử lý chuyển đổi dữ liệu từ dạng Object sang Array
             items = data.items ? (Array.isArray(data.items) ? data.items : Object.keys(data.items).map(k => ({...data.items[k], _fbKey: k}))) : [];
             logs = data.logs ? (Array.isArray(data.logs) ? data.logs : Object.keys(data.logs).map(k => ({...data.logs[k], _fbKey: k}))) : [];
@@ -420,7 +698,7 @@
 
             syncBorrowedCount();
             document.getElementById('last-updated-time').innerText = lastUpdated;
-            
+
             renderItems();
             renderLogs();
             renderNotes();
@@ -464,7 +742,7 @@
             if (isAdmin) {
                 isAdmin = false;
                 updateAdminUI();
-                alert("Đã đăng xuất khỏi chế độ Admin!");
+                alert(t('alLogout'));
                 if (currentTab === 'ghichu') switchTab('kho');
             } else {
                 document.getElementById('admin-pin-input').value = '';
@@ -481,9 +759,9 @@
                 isAdmin = true;
                 closeModal('admin-login-modal');
                 updateAdminUI();
-                alert("Đăng nhập Admin thành công!");
+                alert(t('alLoginOk'));
             } else {
-                alert("Mã PIN không chính xác. Vui lòng thử lại!");
+                alert(t('alPinBad'));
             }
         };
 
@@ -494,12 +772,12 @@
             const adminCols = document.querySelectorAll('.admin-only-col');
 
             if (isAdmin) {
-                btnAuthText.innerText = 'Đăng xuất Admin';
+                btnAuthText.innerText = t('authOut');
                 btnAddItem.classList.remove('hidden');
                 if (lockIconGhiChu) lockIconGhiChu.classList.add('hidden');
                 adminCols.forEach(col => col.classList.remove('hidden'));
             } else {
-                btnAuthText.innerText = 'Đăng nhập Admin';
+                btnAuthText.innerText = t('authIn');
                 btnAddItem.classList.add('hidden');
                 if (lockIconGhiChu) lockIconGhiChu.classList.remove('hidden');
                 adminCols.forEach(col => col.classList.add('hidden'));
@@ -507,6 +785,7 @@
 
             renderItems();
             renderLogs();
+            renderNotes();
         }
 
         // RENDER GIAO DIỆN KHO
@@ -528,7 +807,7 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center text-slate-500 py-12">Không tìm thấy thiết bị nào phù hợp!</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-12" style="color:var(--on-bg-soft)">${t('noItems')}</div>`;
                 return;
             }
 
@@ -538,31 +817,31 @@
                 let canBorrow = false;
 
                 if (item.status === 'Cố định') {
-                    statusBadge = `<span class="bg-purple-500/10 text-purple-400 border border-purple-500/20 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-lock mr-1"></i>Cố định</span>`;
+                    statusBadge = `<span class="bg-purple-100 text-purple-700 border border-purple-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-lock mr-1"></i>${t('badgeFixed')}</span>`;
                 } else if (item.status === 'Đang hư / Cần sửa chữa') {
-                    statusBadge = `<span class="bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-wrench mr-1"></i>Đang sửa</span>`;
+                    statusBadge = `<span class="bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-wrench mr-1"></i>${t('badgeBroken')}</span>`;
                 } else if (available > 0) {
-                    statusBadge = `<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-check mr-1"></i>Sẵn sàng (${available})</span>`;
+                    statusBadge = `<span class="bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-check mr-1"></i>${t('badgeReady')} (${available})</span>`;
                     canBorrow = true;
                 } else {
-                    statusBadge = `<span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-hand-holding mr-1"></i>Đã mượn hết</span>`;
+                    statusBadge = `<span class="bg-amber-100 text-amber-700 border border-amber-200 text-[10px] font-bold px-2 py-0.5 rounded-md"><i class="fa-solid fa-hand-holding mr-1"></i>${t('badgeOut')}</span>`;
                 }
 
                 const card = document.createElement('div');
-                card.className = 'card-bg rounded-2xl overflow-hidden flex flex-col hover:border-slate-700 transition group';
+                card.className = 'card-bg rounded-2xl overflow-hidden flex flex-col transition group';
                 card.innerHTML = `
-                    <div class="h-44 bg-slate-900 relative overflow-hidden flex items-center justify-center p-2">
+                    <div class="h-44 relative overflow-hidden flex items-center justify-center p-2" style="background:var(--field)">
                         <img src="${item.img || 'https://via.placeholder.com/300?text=STEM+THTH'}" alt="${item.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
                         <div class="absolute top-3 left-3">${statusBadge}</div>
-                        ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-3 right-3 bg-rose-600/80 hover:bg-rose-600 text-white w-8 h-8 rounded-xl flex items-center justify-center transition"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                        ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-3 right-3 bg-rose-600/90 hover:bg-rose-600 text-white w-8 h-8 rounded-xl flex items-center justify-center transition"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
                         <div>
-                            <h3 class="font-bold text-base text-slate-100 line-clamp-2">${item.name}</h3>
-                            <p class="text-xs text-slate-400 mt-1">Tổng kho: <b class="text-white">${item.totalQty}</b> | Đang mượn: <b class="text-amber-400">${item.borrowed || 0}</b></p>
+                            <h3 class="font-bold text-base line-clamp-2">${item.name}</h3>
+                            <p class="text-xs muted mt-1">${t('totalStock')} <b style="color:var(--ink)">${item.totalQty}</b> | ${t('borrowing')} <b class="text-amber-600">${item.borrowed || 0}</b></p>
                         </div>
-                        <button onclick="openBorrowModal('${item.id}')" ${!canBorrow ? 'disabled' : ''} class="w-full py-2.5 rounded-xl font-semibold text-xs transition flex items-center justify-center gap-2 ${canBorrow ? 'custom-blue text-white shadow-lg shadow-cyan-500/20 hover:scale-[1.02]' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
-                            <i class="fa-solid fa-hand-holding"></i> ${canBorrow ? 'Mượn Thiết Bị' : 'Không Thể Mượn'}
+                        <button onclick="openBorrowModal('${item.id}')" ${!canBorrow ? 'disabled' : ''} class="w-full py-2.5 text-xs flex items-center justify-center gap-2 ${canBorrow ? 'btn-primary' : 'btn-disabled'}">
+                            <i class="fa-solid fa-hand-holding"></i> ${canBorrow ? t('btnBorrow') : t('btnNoBorrow')}
                         </button>
                     </div>
                 `;
@@ -590,11 +869,12 @@
             await saveDataToFirebase();
             closeModal('add-modal');
             document.getElementById('add-form').reset();
+            document.getElementById('file-label-text').innerText = t('addImgPh');
             selectedImgBase64 = null;
         };
 
         window.deleteItem = async function(id) {
-            if (!confirm("Bạn có chắc chắn muốn xóa dụng cụ này khỏi hệ thống?")) return;
+            if (!confirm(t('cfDelItem'))) return;
             items = items.filter(i => i.id !== id);
             await saveDataToFirebase();
         };
@@ -606,9 +886,9 @@
 
             const available = item.totalQty - (item.borrowed || 0);
             document.getElementById('borrow-item-id').value = item.id;
-            document.getElementById('borrow-item-title').innerText = `Mượn: ${item.name} (Sẵn có: ${available})`;
-            document.getElementById('borrow-max-label').innerText = `Số lượng mượn (Tối đa: ${available})`;
-            
+            document.getElementById('borrow-item-title').innerText = t('borrowItemTitle', item.name, available);
+            document.getElementById('borrow-max-label').innerText = t('borrowMax', available);
+
             const qtyInput = document.getElementById('borrow-qty');
             qtyInput.max = available;
             qtyInput.value = 1;
@@ -629,7 +909,7 @@
             const available = item.totalQty - (item.borrowed || 0);
 
             if (qty > available) {
-                alert("Số lượng vượt quá giới hạn sẵn có!");
+                alert(t('alQty'));
                 return;
             }
 
@@ -662,35 +942,34 @@
             tbody.innerHTML = '';
 
             if (logs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="11" class="p-8 text-center text-slate-500">Chưa có dữ liệu mượn trả nào.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="11" class="p-8 text-center muted">${t('noLogs')}</td></tr>`;
                 return;
             }
 
             logs.forEach(log => {
                 const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-900/50 transition';
                 const isReturned = log.status === 'Đã trả';
 
                 tr.innerHTML = `
-                    <td class="p-4 font-semibold text-slate-200">${log.borrower}</td>
-                    <td class="p-4 text-slate-400">${log.className}</td>
-                    <td class="p-4 font-medium text-cyan-400">${log.itemName}</td>
-                    <td class="p-4 text-slate-300 font-bold">${log.qty || 1}</td>
-                    <td class="p-4 text-slate-400 max-w-xs truncate">${log.purpose || '---'}</td>
-                    <td class="p-4 text-slate-400">${log.borrowDate}</td>
-                    <td class="p-4 text-slate-400">${log.returnDate}</td>
+                    <td class="p-4 font-semibold">${log.borrower}</td>
+                    <td class="p-4 muted">${log.className}</td>
+                    <td class="p-4 font-medium" style="color:#0369a1">${log.itemName}</td>
+                    <td class="p-4 font-bold">${log.qty || 1}</td>
+                    <td class="p-4 muted max-w-xs truncate">${log.purpose || '---'}</td>
+                    <td class="p-4 muted">${log.borrowDate}</td>
+                    <td class="p-4 muted">${log.returnDate}</td>
                     <td class="p-4">
-                        <span class="${isReturned ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-amber-500/10 text-amber-400 border-amber-500/20'} border text-xs font-bold px-2.5 py-1 rounded-lg">
-                            ${log.status}
+                        <span class="${isReturned ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-amber-100 text-amber-700 border-amber-200'} border text-xs font-bold px-2.5 py-1 rounded-lg">
+                            ${statusLabel(log.status)}
                         </span>
                     </td>
-                    <td class="p-4 text-slate-400 max-w-xs truncate">${log.returnNote || '---'}</td>
+                    <td class="p-4 muted max-w-xs truncate">${log.returnNote || '---'}</td>
                     <td class="p-4">
-                        ${log.returnImg ? `<a href="${log.returnImg}" target="_blank" class="text-emerald-400 hover:underline flex items-center gap-1 text-xs"><i class="fa-solid fa-image"></i> Xem ảnh</a>` : '<span class="text-slate-600">Không có</span>'}
+                        ${log.returnImg ? `<a href="${log.returnImg}" target="_blank" class="text-emerald-700 hover:underline flex items-center gap-1 text-xs"><i class="fa-solid fa-image"></i> ${t('viewImg')}</a>` : `<span class="muted">${t('none')}</span>`}
                     </td>
                     <td class="p-4 text-center ${isAdmin ? '' : 'hidden'} admin-only-col">
-                        <button onclick="openReturnModal('${log.id}')" class="bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 px-2.5 py-1 rounded-lg text-xs font-medium transition mr-1"><i class="fa-solid fa-pen"></i> Trả</button>
-                        <button onclick="deleteLog('${log.id}')" class="bg-rose-600/20 hover:bg-rose-600/40 text-rose-400 px-2 py-1 rounded-lg text-xs transition"><i class="fa-solid fa-trash"></i></button>
+                        <button onclick="openReturnModal('${log.id}')" class="bg-blue-100 hover:bg-blue-200 text-blue-700 px-2.5 py-1 rounded-lg text-xs font-medium transition mr-1"><i class="fa-solid fa-pen"></i> ${t('btnReturn')}</button>
+                        <button onclick="deleteLog('${log.id}')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 px-2 py-1 rounded-lg text-xs transition"><i class="fa-solid fa-trash"></i></button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -703,9 +982,9 @@
             if (!log) return;
 
             document.getElementById('return-log-id').value = log.id;
-            document.getElementById('return-item-info').innerText = `Người mượn: ${log.borrower} (${log.itemName})`;
+            document.getElementById('return-item-info').innerText = t('returnInfo', log.borrower, log.itemName);
             document.getElementById('return-note').value = log.returnNote || '';
-            
+
             const checkbox = document.getElementById('return-toggle-status');
             checkbox.checked = (log.status === 'Đã trả');
             toggleStatusText(checkbox);
@@ -732,7 +1011,7 @@
         };
 
         window.deleteLog = async function(id) {
-            if (!confirm("Bạn có chắc chắn muốn xóa dòng nhật ký này?")) return;
+            if (!confirm(t('cfDelLog'))) return;
             logs = logs.filter(l => l.id !== id);
             syncBorrowedCount();
             await saveDataToFirebase();
@@ -744,25 +1023,25 @@
             grid.innerHTML = '';
 
             if (notes.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center text-slate-500 py-12">Chưa có ghi chú nào trong sổ.</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-12" style="color:var(--on-bg-soft)">${t('noNotes')}</div>`;
                 return;
             }
 
             notes.forEach(note => {
                 const card = document.createElement('div');
-                card.className = 'card-bg rounded-2xl p-5 space-y-3 relative border border-slate-800 hover:border-slate-700 transition';
+                card.className = 'card-bg rounded-2xl p-5 space-y-3 relative transition';
                 card.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-bold text-amber-400 text-lg line-clamp-1">${note.title}</h3>
+                        <h3 class="font-bold text-lg line-clamp-1" style="color:#b45309">${note.title}</h3>
                         ${isAdmin ? `
                         <div class="flex gap-1">
-                            <button onclick="editNote('${note.id}')" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-pen text-xs"></i></button>
-                            <button onclick="deleteNote('${note.id}')" class="text-rose-400 hover:text-rose-300 p-1"><i class="fa-solid fa-trash text-xs"></i></button>
+                            <button onclick="editNote('${note.id}')" class="muted hover:opacity-70 p-1"><i class="fa-solid fa-pen text-xs"></i></button>
+                            <button onclick="deleteNote('${note.id}')" class="text-rose-600 hover:text-rose-500 p-1"><i class="fa-solid fa-trash text-xs"></i></button>
                         </div>` : ''}
                     </div>
-                    <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">${note.content}</p>
-                    <div class="text-[10px] text-slate-500 pt-2 border-t border-slate-800/80 flex items-center gap-1">
-                        <i class="fa-solid fa-clock"></i> Cập nhật: ${note.date || 'Chưa rõ'}
+                    <p class="text-sm whitespace-pre-line leading-relaxed">${note.content}</p>
+                    <div class="text-[10px] muted pt-2 border-t flex items-center gap-1" style="border-color:var(--line)">
+                        <i class="fa-solid fa-clock"></i> ${t('updated')} ${note.date || t('unknown')}
                     </div>
                 `;
                 grid.appendChild(card);
@@ -771,13 +1050,13 @@
 
         window.openNoteModal = function() {
             if (!isAdmin) {
-                alert("Bạn cần quyền Admin để thêm/sửa ghi chú!");
+                alert(t('alNoteAdmin'));
                 return;
             }
             document.getElementById('note-id').value = '';
             document.getElementById('note-title').value = '';
             document.getElementById('note-content').value = '';
-            document.getElementById('note-modal-title').innerText = 'Thêm Ghi Chú Mới';
+            document.getElementById('note-modal-title').innerText = t('noteModalAdd');
             openModal('note-modal');
         };
 
@@ -787,7 +1066,7 @@
             document.getElementById('note-id').value = note.id;
             document.getElementById('note-title').value = note.title;
             document.getElementById('note-content').value = note.content;
-            document.getElementById('note-modal-title').innerText = 'Chỉnh Sửa Ghi Chú';
+            document.getElementById('note-modal-title').innerText = t('noteModalEdit');
             openModal('note-modal');
         };
 
@@ -818,7 +1097,7 @@
         };
 
         window.deleteNote = async function(id) {
-            if (!confirm("Bạn muốn xóa ghi chú này?")) return;
+            if (!confirm(t('cfDelNote'))) return;
             notes = notes.filter(n => n.id !== id);
             await saveDataToFirebase();
         };
@@ -826,7 +1105,7 @@
         // STATS
         function updateStats() {
             document.getElementById('stat-loai').innerText = items.length;
-            
+
             const totalBorrowed = logs.reduce((acc, l) => l.status === 'Đang mượn' ? acc + (Number(l.qty) || 1) : acc, 0);
             document.getElementById('stat-muon').innerText = totalBorrowed;
 
@@ -837,21 +1116,21 @@
         // TABS & UTILS
         window.switchTab = function(tab) {
             if (tab === 'ghichu' && !isAdmin) {
-                alert("Mục Ghi Chú yêu cầu quyền Admin để xem và chỉnh sửa!");
+                alert(t('alNoteTab'));
                 openModal('admin-login-modal');
                 return;
             }
 
             currentTab = tab;
-            ['kho', 'nhatky', 'ghichu'].forEach(t => {
-                const mainEl = document.getElementById(`tab-${t}`);
-                const btnEl = document.getElementById(`btn-${t}`);
-                if (t === tab) {
+            ['kho', 'nhatky', 'ghichu'].forEach(k => {
+                const mainEl = document.getElementById(`tab-${k}`);
+                const btnEl = document.getElementById(`btn-${k}`);
+                if (k === tab) {
                     mainEl.classList.remove('hidden');
-                    btnEl.className = 'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 tab-active flex items-center gap-2 relative';
+                    btnEl.className = 'nav-link active';
                 } else {
                     mainEl.classList.add('hidden');
-                    btnEl.className = 'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-slate-400 hover:text-white flex items-center gap-2 relative';
+                    btnEl.className = 'nav-link';
                 }
             });
         };
@@ -861,11 +1140,7 @@
             const buttons = ['all', 'available', 'out', 'fixed', 'broken'];
             buttons.forEach(b => {
                 const btn = document.getElementById(`filter-${b}`);
-                if (b === filter) {
-                    btn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white transition';
-                } else {
-                    btn.className = 'px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition';
-                }
+                btn.className = (b === filter) ? 'chip active' : 'chip';
             });
             renderItems();
         };
@@ -881,11 +1156,11 @@
         window.toggleStatusText = function(checkbox) {
             const label = document.getElementById('toggle-label');
             if (checkbox.checked) {
-                label.innerText = 'Đã trả';
-                label.className = 'ml-2.5 text-xs font-bold text-emerald-400';
+                label.innerText = t('stReturned');
+                label.className = 'ml-2.5 text-xs font-bold text-emerald-600';
             } else {
-                label.innerText = 'Đang mượn';
-                label.className = 'ml-2.5 text-xs font-bold text-amber-400';
+                label.innerText = t('stBorrowing');
+                label.className = 'ml-2.5 text-xs font-bold text-amber-600';
             }
         };
 
@@ -915,6 +1190,11 @@
                 reader.readAsDataURL(file);
             }
         };
+
+        // KHỞI TẠO GIAO DIỆN
+        applyTheme();
+        applyLang();
+        updateAdminUI();
     </script>
 </body>
 </html>
