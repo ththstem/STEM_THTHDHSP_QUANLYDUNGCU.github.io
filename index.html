@@ -1,489 +1,454 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLB STEM THTH | Quản Lý Kho & Ghi Chú (Realtime)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>STEM Club | Quản Lý Kho Thiết Bị</title>
 
     <!-- FAVICON -->
     <link rel="icon" type="image/png" href="./STEM_THTHDHSP_LOGO.png">
+    <link rel="apple-touch-icon" href="./STEM_THTHDHSP_LOGO.png">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons CDN -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,wght@1,800&display=swap" rel="stylesheet">
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&display=swap" rel="stylesheet">
+
     <style>
         /*
-          BẢNG MÀU:
-          Palladian #EEE9DF | Oatmeal #C9C1B1 | Blue Fantastic #2C3B4D
-          Burning Flame #FFB162 | Truffle Trouble #A35139 | Abyssal Anchorfish Blue #1B2632
+          BẢNG MÀU THƯƠNG HIỆU
+          Nền: Navy #1B2632 + Kem #EEE9DF
+          Điểm nhấn theo logo: S xanh dương #3BA9E8 | T xanh lá #8DC63F | E vàng #FFC20E | M đỏ #EF4B5F
         */
-        :root, [data-theme="dark"] {
-            --bg: #2C3B4D;
-            --nav: #1B2632;
-            --nav-text: #C9C1B1;
-            --nav-strong: #EEE9DF;
-            --nav-line: rgba(238,233,223,.16);
-            --nav-accent: #FFB162;
-            --on-bg: #EEE9DF;
-            --on-bg-soft: #C9C1B1;
-            --on-bg-line: rgba(238,233,223,.22);
-            --accent: #FFB162;
-            --card: #EEE9DF;
-            --ink: #1B2632;
-            --ink-soft: #5A6577;
-            --line: #C9C1B1;
-            --field: #F7F4ED;
-            --btn: #A35139;
-            --btn-text: #EEE9DF;
-            --link: #A35139;
-            --hero-btn-bg: #FFB162;
-            --hero-btn-text: #1B2632;
-            --chip-active-bg: #FFB162;
-            --chip-active-text: #1B2632;
-            --shadow: 0 10px 30px rgba(0,0,0,.35);
+        :root {
+            --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --logo: 'Fraunces', 'Source Serif 4', Georgia, serif;
+            --hdr: #1B2632; --hdr-ink: #EEE9DF; --hdr-soft: #C9C1B1;
+            --flame: #FFB162; --truffle: #A35139;
+            --c-s: #3BA9E8; --c-t: #8DC63F; --c-e: #FFC20E; --c-m: #EF4B5F;
         }
         [data-theme="light"] {
-            --bg: #EEE9DF;
-            --nav: #1B2632;
-            --nav-text: #C9C1B1;
-            --nav-strong: #EEE9DF;
-            --nav-line: rgba(238,233,223,.16);
-            --nav-accent: #FFB162;
-            --on-bg: #1B2632;
-            --on-bg-soft: #4A5668;
-            --on-bg-line: rgba(27,38,50,.22);
-            --accent: #A35139;
-            --card: #F9F6F0;
-            --ink: #1B2632;
-            --ink-soft: #66707F;
-            --line: #C9C1B1;
-            --field: #EEE9DF;
-            --btn: #A35139;
-            --btn-text: #EEE9DF;
-            --link: #A35139;
-            --hero-btn-bg: #1B2632;
-            --hero-btn-text: #EEE9DF;
-            --chip-active-bg: #1B2632;
-            --chip-active-text: #EEE9DF;
-            --shadow: 0 10px 30px rgba(44,59,77,.18);
+            --bg: #EEE9DF; --surface: #F7F4EC; --field: #FBF9F4; --ink: #1B2632; --muted: #5A6577;
+
+            --rule: #C9C1B1; --accent: #C62F45; --btn-bg: #1B2632; --btn-ink: #EEE9DF;
         }
-        html { scroll-behavior: smooth; }
+        [data-theme="dark"] {
+            --bg: #2C3B4D; --surface: #1B2632; --field: #2C3B4D; --ink: #EEE9DF; --muted: #C9C1B1;
+            --rule: rgba(238,233,223,.22); --accent: #FFB162; --btn-bg: #FFB162; --btn-ink: #1B2632;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--on-bg);
+            margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink);
+            line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+            min-height: 100vh; display: flex; flex-direction: column;
             transition: background-color .25s, color .25s;
         }
-        .brand-font { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; }
-        .accent { color: var(--accent); }
-        .link-c { color: var(--link); }
+        h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+        ul { padding: 0; list-style: none; }
+        a { color: inherit; }
+        button { font: inherit; color: inherit; cursor: pointer; }
+        img { max-width: 100%; }
+        .hidden { display: none !important; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+        .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .wrap { width: 100%; max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+        @media (min-width: 768px) { .wrap { padding: 0 2rem; } }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        /* NAVBAR */
-        .topnav {
-            background: var(--nav);
-            border-bottom: 1px solid var(--nav-line);
-            position: sticky; top: 0; z-index: 40;
-        }
-        .nav-link {
-            color: var(--nav-text);
-            padding: .5rem .85rem;
-            border-radius: .6rem;
-            font-size: .95rem; font-weight: 500;
-            transition: color .2s, background .2s;
-            display: inline-flex; align-items: center; gap: .5rem;
-            position: relative;
-        }
-        .nav-link:hover { color: var(--nav-strong); }
-        .nav-link.active { color: var(--nav-accent); background: var(--nav-line); }
-        .nav-btn {
-            color: var(--nav-strong);
-            border: 1px solid var(--nav-line);
-            padding: .55rem 1rem;
-            border-radius: .6rem;
-            font-size: .9rem; font-weight: 600;
-            display: inline-flex; align-items: center; gap: .45rem;
-            transition: background .2s;
-        }
-        .nav-btn:hover { background: var(--nav-line); }
-        .nav-icon-btn {
-            width: 2.4rem; height: 2.4rem;
-            display: inline-flex; align-items: center; justify-content: center;
-            color: var(--nav-strong);
-            border: 1px solid var(--nav-line);
-            border-radius: .6rem;
-            font-size: .8rem; font-weight: 700;
-            transition: background .2s;
-        }
-        .nav-icon-btn:hover { background: var(--nav-line); }
+        /* ===== DẢI 4 MÀU ===== */
+        .brand-stripe { height: 4px; width: 100%; background: linear-gradient(90deg, var(--c-s) 0 25%, var(--c-t) 25% 50%, var(--c-e) 50% 75%, var(--c-m) 75% 100%); }
 
-        /* HERO */
-        .hero-title { font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: var(--on-bg); }
-        .hero-soft { color: var(--on-bg-soft); }
-        .btn-light {
-            background: var(--hero-btn-bg); color: var(--hero-btn-text); font-weight: 600;
-            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
-            display: inline-flex; align-items: center; gap: .6rem;
-            transition: transform .2s, box-shadow .2s;
-        }
-        .btn-light:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-        .btn-outline {
-            border: 1px solid var(--on-bg-line); color: var(--on-bg); font-weight: 600;
-            border-radius: .5rem; padding: .95rem 1.6rem; font-size: 1rem;
-            transition: background .2s;
-        }
-        .btn-outline:hover { background: var(--on-bg-line); }
-        .stat-row { border-top: 1px solid var(--on-bg-line); }
-        .stat-num { font-size: 3rem; font-weight: 600; line-height: 1; color: var(--on-bg); }
-        .stat-lbl { color: var(--on-bg-soft); font-size: 1.05rem; margin-top: .6rem; }
+        /* ===== WORDMARK (phát sáng theo màu logo) ===== */
+        .wm { font-family: var(--logo); font-style: italic; font-weight: 800; letter-spacing: -.01em; line-height: 1; color: var(--hdr-ink); white-space: nowrap; }
 
-        /* CARDS */
-        .card-bg {
-            background: var(--card);
-            color: var(--ink);
-            border: 1px solid var(--line);
-            box-shadow: var(--shadow);
+        .wm b { font-weight: 900; }
+        .wm .gl { color: rgb(var(--gr)); text-shadow: 0 0 .18em rgba(var(--gr), .95), 0 0 .5em rgba(var(--gr), .65), 0 0 1.05em rgba(var(--gr), .4); animation: glowPulse 3.4s ease-in-out infinite alternate; }
+        .wm .l-s { --gr: 59,169,232; animation-delay: 0s; }
+        .wm .l-t { --gr: 141,198,63; animation-delay: .45s; }
+        .wm .l-e { --gr: 255,194,14; animation-delay: .9s; }
+        .wm .l-m { --gr: 239,75,95; animation-delay: 1.35s; }
+        @keyframes glowPulse {
+            from { text-shadow: 0 0 .1em rgba(var(--gr), .5), 0 0 .35em rgba(var(--gr), .25); }
+            to   { text-shadow: 0 0 .18em rgba(var(--gr), 1), 0 0 .5em rgba(var(--gr), .7), 0 0 1.05em rgba(var(--gr), .45); }
         }
-        .muted { color: var(--ink-soft); }
-        .lbl { display: block; font-size: .75rem; color: var(--ink-soft); font-weight: 500; margin-bottom: .35rem; }
-        .field {
-            width: 100%;
-            background: var(--field);
-            border: 1px solid var(--line);
-            color: var(--ink);
-            border-radius: .75rem;
-            padding: .6rem 1rem;
-            font-size: .875rem;
-            outline: none;
-            transition: border-color .2s;
+
+        /* ===== HEADER ===== */
+        .site-header { background: var(--hdr); color: var(--hdr-ink); position: sticky; top: 0; z-index: 40; border-bottom: 1px solid rgba(238,233,223,.14); }
+        .header-grid { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand menu" "nav nav" "tools tools"; align-items: center; column-gap: 1rem; }
+        .brand { grid-area: brand; display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--hdr-ink); min-width: 0; padding: .8rem 0; }
+        .brand-mark { width: 2.6rem; height: 2.6rem; background: #EEE9DF; display: flex; align-items: center; justify-content: center; padding: .25rem; border-radius: 2px; flex: none; }
+        .brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+        .brand-text { min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+        .brand-text .wm { font-size: 1.75rem; }
+        .brand-text small { display: block; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; color: var(--hdr-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .menu-btn { grid-area: menu; background: none; border: 1px solid rgba(238,233,223,.3); color: var(--hdr-ink); padding: .5rem .9rem; font-size: .8rem; font-weight: 600; border-radius: 2px; }
+        .main-nav { grid-area: nav; display: none; }
+        .header-tools { grid-area: tools; display: none; }
+        .site-header.open .main-nav { display: flex; flex-direction: column; border-top: 1px solid rgba(238,233,223,.14); padding: .25rem 0; }
+        .site-header.open .header-tools { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem 0 1.1rem; }
+        .nav-item { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid rgba(238,233,223,.08); color: var(--hdr-soft); font-size: .95rem; font-weight: 500; padding: .8rem 0; }
+        .nav-item:hover { color: var(--hdr-ink); }
+        .nav-item.active { color: var(--flame); }
+        .tool-btn { background: none; border: 1px solid rgba(238,233,223,.3); color: var(--hdr-ink); padding: .5rem .85rem; font-size: .8rem; font-weight: 500; border-radius: 2px; white-space: nowrap; transition: background .2s; }
+        .tool-btn:hover { background: rgba(238,233,223,.1); }
+        .tool-btn.auth { border-color: var(--flame); }
+        .lang-opt { opacity: .55; }
+
+        .lang-opt.on { opacity: 1; font-weight: 700; }
+        .lock { font-size: .7rem; margin-left: .35rem; }
+        @media (min-width: 1024px) {
+            .header-grid { grid-template-areas: "brand tools" "nav nav"; }
+            .menu-btn { display: none; }
+            .main-nav, .site-header.open .main-nav { display: flex; flex-direction: row; border-top: 1px solid rgba(238,233,223,.14); padding: 0; }
+            .header-tools, .site-header.open .header-tools { display: flex; flex-wrap: nowrap; gap: .5rem; padding: 0; }
+            .nav-item { flex: 1 1 0; display: flex; align-items: center; justify-content: center; text-align: center; height: 3.1rem; padding: 0 .5rem; border: 0; position: relative; font-size: .92rem; letter-spacing: .01em; }
+            .nav-item + .nav-item { border-left: 1px solid rgba(238,233,223,.08); }
+            .nav-item.active { color: var(--hdr-ink); }
+            .nav-item.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--flame); }
         }
-        .field:focus { border-color: #A35139; }
+
+        /* ===== TYPOGRAPHY / BUTTONS ===== */
+        .eyebrow { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin-bottom: 1rem; }
+        .display { font-family: var(--serif); font-weight: 600; font-size: clamp(2.5rem, 6.2vw, 4.5rem); line-height: 1.02; letter-spacing: -.02em; margin-bottom: 1.25rem; overflow-wrap: anywhere; }
+        .h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -.01em; }
+        .lede { font-size: 1.1rem; color: var(--muted); max-width: 36rem; }
+        .sub { color: var(--muted); font-size: .95rem; max-width: 40rem; margin-top: .4rem; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 1.4rem; font-size: .88rem; font-weight: 600; border: 1px solid var(--ink); border-radius: 2px; background: none; color: var(--ink); text-decoration: none; transition: background .2s, color .2s, opacity .2s; }
+        .btn:hover { background: var(--ink); color: var(--bg); }
+        .btn-solid { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+        .btn-solid:hover { background: var(--btn-bg); color: var(--btn-ink); opacity: .88; }
+        .btn-sm { padding: .55rem 1rem; font-size: .8rem; }
+        .btn-block { width: 100%; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .btn:disabled:hover { background: none; color: var(--ink); }
+        .btn-solid:disabled:hover { background: var(--btn-bg); color: var(--btn-ink); }
+        .text-btn { background: none; border: 0; padding: 0; font-size: .75rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+        .empty { padding: 1.75rem 0; color: var(--muted); border-top: 1px solid var(--rule); font-size: .95rem; grid-column: 1 / -1; }
+
+        /* ===== HERO / STATS / SECTIONS ===== */
+
+        .hero { display: grid; gap: 2rem; padding: 2.5rem 0 3rem; align-items: center; }
+        @media (min-width: 960px) { .hero { grid-template-columns: 1.05fr 1fr; gap: 4rem; padding: 4.5rem 0; } }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+        .sync { margin-top: 1.5rem; font-size: .76rem; color: var(--muted); }
+        .sync b { color: var(--ink); font-weight: 600; }
+        .hero-fig img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 4px solid var(--accent); background: var(--surface); }
+        .stats { display: grid; border-top: 2px solid var(--ink); }
+        .stat { padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+        .stat-num { font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 3.5rem); font-weight: 600; line-height: 1; }
+        .stat-lbl { font-size: .85rem; color: var(--muted); margin-top: .5rem; }
+        @media (min-width: 640px) {
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .stat { padding: 1.75rem 1.5rem; border-bottom: 0; border-left: 1px solid var(--rule); }
+            .stat:first-child { border-left: 0; padding-left: 0; }
+        }
+        #content { padding-top: 3.5rem; scroll-margin-top: 9rem; }
+        .block-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; border-top: 2px solid var(--ink); padding-top: 1.25rem; margin-bottom: 1.5rem; }
+        .block-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+
+        /* ===== TÌM KIẾM / BỘ LỌC ===== */
+        .search { width: min(100%, 17rem); }
+        .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+        .chip { background: none; border: 1px solid var(--rule); color: var(--muted); padding: .4rem .95rem; font-size: .78rem; font-weight: 600; border-radius: 999px; transition: all .2s; }
+        .chip:hover { color: var(--ink); border-color: var(--ink); }
+        .chip.active { background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-bg); }
+
+        /* ===== THẺ THIẾT BỊ / GHI CHÚ ===== */
+        .cards { display: grid; gap: 2.25rem 1.75rem; grid-template-columns: 1fr; }
+        @media (min-width: 560px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 960px) { .cards.eq { grid-template-columns: repeat(4, 1fr); } .cards.nt { grid-template-columns: repeat(3, 1fr); } }
+        .card { display: flex; flex-direction: column; min-width: 0; }
+        .card-img { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface); }
+
+        .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+        .card-img img.ph { object-fit: contain; padding: 1.5rem; background: #EEE9DF; }
+        .card:hover .card-img img { transform: scale(1.03); }
+        .badge { position: absolute; left: 0; top: 0; font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; padding: .3rem .65rem; }
+        .b-ready { background: var(--c-t); color: #16240A; }
+        .b-out { background: var(--c-e); color: #2A2000; }
+        .b-fixed { background: var(--hdr); color: var(--hdr-ink); }
+        .b-broken { background: var(--c-m); color: #fff; }
+        .admin-tools { position: absolute; top: .5rem; right: .5rem; z-index: 2; }
+        .chip-btn { background: var(--hdr); color: var(--hdr-ink); border: 0; font-size: .72rem; font-weight: 600; padding: .4rem .65rem; border-radius: 2px; }
+        .chip-btn:hover { background: var(--truffle); }
+        .card-title { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; font-weight: 600; margin: 1rem 0 .4rem; overflow-wrap: anywhere; }
+        .stock { font-size: .82rem; color: var(--muted); margin-bottom: .9rem; }
+        .stock b { color: var(--ink); }
+        .card .btn { margin-top: auto; }
+        .note { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--accent); padding: 1.25rem; }
+        .note h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+        .note p { margin-top: .6rem; font-size: .95rem; white-space: pre-line; overflow-wrap: anywhere; }
+        .note-foot { margin-top: 1rem; padding-top: .7rem; border-top: 1px solid var(--rule); font-size: .72rem; color: var(--muted); display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+        .note-foot .acts { display: flex; gap: .85rem; }
+
+        /* ===== BẢNG NHẬT KÝ ===== */
+        .table-wrap { overflow-x: auto; border-top: 1px solid var(--rule); }
+        table { width: 100%; border-collapse: collapse; font-size: .88rem; white-space: nowrap; }
+        th { text-align: left; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--muted); padding: .9rem .9rem; border-bottom: 2px solid var(--ink); }
+        td { padding: .95rem .9rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+        tbody tr:hover { background: var(--surface); }
+        td.cut { max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
+        td .item-name { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+        .admin-col { display: none; }
+        body.is-admin .admin-col { display: table-cell; }
+        .pill { display: inline-block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; }
+
+        .p-borrow { background: var(--c-e); color: #2A2000; }
+        .p-done { background: var(--c-t); color: #16240A; }
+        .p-late { margin-left: .4rem; background: var(--c-m); color: #fff; }
+        .row-acts { display: flex; gap: .85rem; }
+
+        /* ===== FORM / MODAL ===== */
+        .stack > * + * { margin-top: 1.1rem; }
+        .lbl { display: block; font-size: .74rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; letter-spacing: .02em; }
+        .field { width: 100%; background: var(--field); border: 1px solid var(--rule); color: var(--ink); border-radius: 2px; padding: .7rem .9rem; font: inherit; font-size: 16px; outline: none; transition: border-color .2s; }
+        @media (min-width: 768px) { .field { font-size: .9rem; } }
+        .field:focus { border-color: var(--ink); }
         .field::placeholder { color: #8d95a3; }
-        .btn-primary {
-            background: var(--btn); color: var(--btn-text);
-            font-weight: 600; border-radius: .75rem;
-            transition: transform .2s, opacity .2s;
-        }
-        .btn-primary:hover { transform: scale(1.02); opacity: .92; }
-        .btn-ghost {
-            background: transparent; color: var(--ink);
-            border: 1px solid var(--line);
-            font-weight: 500; border-radius: .75rem;
-            transition: background .2s;
-        }
-        .btn-ghost:hover { background: rgba(27,38,50,.07); }
-        .btn-disabled { background: var(--line); color: var(--ink-soft); cursor: not-allowed; border-radius: .75rem; font-weight: 600; }
-        .btn-flame { background: #FFB162; color: #1B2632; font-weight: 600; transition: transform .2s, opacity .2s; }
-        .btn-flame:hover { transform: scale(1.02); opacity: .92; }
+        textarea.field { resize: vertical; line-height: 1.6; }
+        .modal { position: fixed; inset: 0; background: rgba(20,28,37,.72); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-box { background: var(--surface); color: var(--ink); width: 100%; max-width: 30rem; max-height: 92vh; overflow-y: auto; padding: 1.75rem; border-radius: 2px; border-top: 4px solid var(--flame); }
+        .modal-box.wide { max-width: 34rem; }
+        .modal-title { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; margin-bottom: .3rem; }
+        .modal-sub { font-size: .85rem; color: var(--accent); font-weight: 600; margin-bottom: 1.1rem; overflow-wrap: anywhere; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: .75rem; padding-top: 1.25rem; margin-top: 1.5rem; border-top: 1px solid var(--rule); }
+        .hint { font-size: .74rem; color: var(--muted); margin-top: .5rem; line-height: 1.45; }
+        .grid2 { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+        @media (min-width: 560px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+        .upload { display: flex; align-items: center; justify-content: center; gap: .6rem; border: 1px dashed var(--rule); background: var(--field); padding: .9rem; font-size: .8rem; color: var(--muted); cursor: pointer; text-align: center; transition: border-color .2s; }
+        .upload:hover, .upload:focus-within { border-color: var(--ink); }
+        .upload-prev { width: 100%; max-height: 9rem; object-fit: cover; margin-bottom: .6rem; display: block; }
+        .switch-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid var(--rule); background: var(--field); padding: .85rem 1rem; }
+        .switch { position: relative; display: inline-flex; align-items: center; gap: .65rem; cursor: pointer; font-size: .8rem; font-weight: 700; }
+        .switch input { position: absolute; opacity: 0; }
+        .track { width: 2.7rem; height: 1.5rem; background: var(--rule); border-radius: 999px; position: relative; transition: background .2s; flex: none; }
+        .track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; transition: transform .2s; }
+        .switch input:checked + .track { background: var(--c-t); }
+        .switch input:checked + .track::after { transform: translateX(1.2rem); }
 
-        /* CHIPS */
-        .chip {
-            padding: .4rem 1rem; border-radius: 9999px; font-size: .75rem; font-weight: 600;
-            border: 1px solid var(--on-bg-line); color: var(--on-bg-soft);
-            transition: all .2s;
-        }
-        .chip:hover { color: var(--on-bg); }
-        .chip.active { background: var(--chip-active-bg); color: var(--chip-active-text); border-color: var(--chip-active-bg); }
+        .switch input:focus-visible + .track { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        /* SEARCH */
-        .search-field {
-            background: transparent; border: 1px solid var(--on-bg-line); color: var(--on-bg);
-            border-radius: .6rem; padding: .6rem 1rem .6rem 2.5rem; font-size: .875rem; width: 100%; outline: none;
-        }
-        .search-field::placeholder { color: var(--on-bg-soft); }
-        .search-field:focus { border-color: var(--accent); }
+        /* ===== TOAST ===== */
+        #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--hdr); color: var(--hdr-ink); padding: .7rem 1.2rem; font-size: .85rem; font-weight: 500; border-left: 3px solid var(--flame); border-radius: 2px; opacity: 0; pointer-events: none; transition: all .3s; z-index: 90; max-width: calc(100vw - 2rem); }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-        .section-title { color: var(--on-bg); }
-        .table-head { background: rgba(27,38,50,.06); color: var(--ink-soft); border-bottom: 1px solid var(--line); }
-        .row-line > tr { border-bottom: 1px solid var(--line); }
-        .row-line > tr:hover { background: rgba(27,38,50,.04); }
+        /* ===== FOOTER ===== */
+        .site-footer { background: var(--hdr); color: var(--hdr-soft); margin-top: 5rem; font-size: .875rem; }
+        .footer-inner { padding: 3.5rem 0 2rem; }
+        .foot-grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+        @media (min-width: 768px) { .foot-grid { grid-template-columns: 1.5fr 1fr 1.3fr; gap: 4rem; } }
+        .foot-brand { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+        .foot-brand .brand-mark { width: 3.75rem; height: 3.75rem; padding: .35rem; }
+        .foot-brand .wm { font-size: clamp(2.6rem, 6vw, 3.6rem); }
+        .foot-h { color: var(--hdr-ink); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-bottom: 1rem; }
+        .foot-list li + li { margin-top: .65rem; }
+        .foot-list a, .foot-list button { text-decoration: none; background: none; border: 0; padding: 0; color: inherit; text-align: left; font-size: inherit; }
+        .foot-list a:hover, .foot-list button:hover { color: var(--hdr-ink); text-decoration: underline; }
+        .foot-bottom { border-top: 1px solid rgba(238,233,223,.14); margin-top: 2.5rem; padding-top: 1.5rem; font-size: .78rem; }
+
+        .fade-in { animation: fadeIn .35s ease-out both; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) {
+            .fade-in { animation: none; }
+            .wm .gl { animation: none; }
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+        }
     </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-    <!-- THANH ĐIỀU HƯỚNG -->
-    <header class="topnav">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 py-3 flex flex-col lg:flex-row justify-between items-center gap-3">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-lg p-1 flex items-center justify-center overflow-hidden shrink-0" style="background:#EEE9DF">
-                    <img src="./STEM_THTHDHSP_LOGO.png" alt="STEM THTH Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
-                </div>
-                <span class="brand-font text-2xl" style="color:var(--nav-strong)">CLB STEM THTH</span>
+
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+        <div class="brand-stripe" aria-hidden="true"></div>
+        <div class="wrap header-grid">
+            <a class="brand" href="#" onclick="switchTab('kho', true); return false;">
+                <span class="brand-mark"><img src="./STEM_THTHDHSP_LOGO.png" alt="STEM Club" onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=STEM'"></span>
+                <span class="brand-text">
+                    <span class="wm"><b><span class="gl l-s">S</span><span class="gl l-t">T</span><span class="gl l-e">E</span><span class="gl l-m">M</span></b> Club</span>
+                    <small data-i18n="brandSub">Quản lý kho thiết bị</small>
+                </span>
+            </a>
+
+            <button class="menu-btn" id="menu-btn" type="button" onclick="toggleMenu()" aria-expanded="false" aria-controls="main-nav">Menu</button>
+
+            <div class="header-tools">
+                <button type="button" class="tool-btn" onclick="toggleLang()" aria-label="Language / Ngôn ngữ"><span class="lang-opt" id="lang-vi">VI</span> / <span class="lang-opt" id="lang-en">EN</span></button>
+                <button type="button" class="tool-btn" id="theme-btn" onclick="toggleTheme()">Chế độ tối</button>
+                <button type="button" class="tool-btn auth" id="btn-auth" onclick="toggleAdminLogin()"><span id="admin-auth-text">Nhắn gửi thông điệp</span></button>
             </div>
 
-            <nav class="flex items-center gap-1 flex-wrap justify-center">
-                <button onclick="switchTab('kho')" id="btn-kho" class="nav-link active">
-                    <i class="fa-solid fa-boxes-stacked"></i> <span data-i18n="tabKho">Kho Thiết Bị</span>
-                </button>
-                <button onclick="switchTab('nhatky')" id="btn-nhatky" class="nav-link">
-                    <i class="fa-solid fa-clipboard-list"></i> <span data-i18n="tabNhatky">Nhật Ký Mượn Trả</span>
-                </button>
-                <button onclick="switchTab('ghichu')" id="btn-ghichu" class="nav-link">
-                    <i class="fa-solid fa-note-sticky"></i> <span data-i18n="tabGhichu">Ghi Chú CLB</span>
-                    <i id="lock-icon-ghichu" class="fa-solid fa-lock text-xs ml-1" style="color:#FFB162"></i>
-                </button>
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <button type="button" class="nav-item active" id="btn-kho" onclick="switchTab('kho')"><span data-i18n="tabKho">Kho Thiết Bị</span></button>
+                <button type="button" class="nav-item" id="btn-nhatky" onclick="switchTab('nhatky')"><span data-i18n="tabNhatky">Nhật Ký Mượn Trả</span></button>
+                <button type="button" class="nav-item" id="btn-ghichu" onclick="switchTab('ghichu')"><span data-i18n="tabGhichu">Ghi Chú CLB</span><span class="lock" id="lock-ghichu" aria-hidden="true">🔒</span></button>
             </nav>
-
-            <div class="flex items-center gap-2 flex-wrap justify-center">
-                <!-- NÚT SONG NGỮ -->
-                <button id="btn-lang" onclick="toggleLang()" class="nav-icon-btn" title="Language / Ngôn ngữ" style="width:auto;padding:0 .7rem;gap:.4rem;">
-                    <i class="fa-solid fa-globe"></i> <span id="lang-label">VI</span>
-                </button>
-                <!-- NÚT SÁNG / TỐI -->
-                <button id="btn-theme" onclick="toggleTheme()" class="nav-icon-btn" title="Theme">
-                    <i id="theme-icon" class="fa-solid fa-sun"></i>
-                </button>
-                <!-- NÚT ĐĂNG NHẬP / ĐĂNG XUẤT (trá hình) -->
-                <button id="btn-admin-auth" onclick="toggleAdminLogin()" class="nav-btn">
-                    <i class="fa-solid fa-paper-plane" style="color:#FFB162"></i> <span id="admin-auth-text">Nhắn gửi thông điệp</span>
-                </button>
-            </div>
         </div>
     </header>
 
-    <div class="max-w-7xl mx-auto px-4 md:px-8 pb-12 space-y-10 flex-1 w-full">
+    <!-- MAIN -->
+    <main class="wrap" style="flex:1">
+        <div class="fade-in">
+            <!-- HERO -->
 
-        <!-- HERO -->
-        <section class="pt-12 md:pt-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-            <div class="space-y-6">
-                <p class="hero-soft text-base md:text-lg">CLB STEM THTH – ĐHSP</p>
-                <h1 class="hero-title text-5xl md:text-6xl" data-i18n="heroTitle">Quản Lý Kho & Ghi Chú</h1>
-                <p class="hero-soft text-lg md:text-xl leading-relaxed flex items-start gap-2">
-                    <i class="fa-solid fa-bolt accent mt-1.5"></i>
-                    <span data-i18n="syncLine">Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.</span>
-                </p>
-                <div class="flex flex-wrap gap-3 pt-2">
-                    <button onclick="switchTab('kho')" class="btn-light">
-                        <span data-i18n="tabKho">Kho Thiết Bị</span> <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </button>
-                    <button onclick="switchTab('nhatky')" class="btn-outline" data-i18n="tabNhatky">Nhật Ký Mượn Trả</button>
-                </div>
-            </div>
-
-            <div class="card-bg rounded-2xl overflow-hidden flex items-center justify-center">
-                <img src="./CLB.jpg" alt="CLB STEM THTH ĐHSP" class="w-full h-full max-h-80 object-cover">
-            </div>
-        </section>
-
-        <!-- STAT -->
-        <section class="stat-row pt-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
-            <div>
-                <span id="stat-loai" class="stat-num block">0</span>
-                <span class="stat-lbl block" data-i18n="statLoai">Tổng loại dụng cụ</span>
-            </div>
-            <div>
-                <span id="stat-muon" class="stat-num block">0</span>
-                <span class="stat-lbl block" data-i18n="statMuon">Số lượng đồ đang mượn</span>
-            </div>
-            <div>
-                <span id="stat-tong" class="stat-num block">0</span>
-                <span class="stat-lbl block" data-i18n="statTong">Tổng số lượng thiết bị gốc</span>
-            </div>
-        </section>
-
-        <!-- TAB 1: KHO THIẾT BỊ -->
-        <main id="tab-kho" class="space-y-6">
-            <div class="flex flex-col lg:flex-row justify-between gap-4 items-stretch lg:items-center">
-                <div class="flex items-center gap-2 text-2xl font-bold section-title">
-                    <i class="fa-solid fa-warehouse accent"></i>
-                    <h2 data-i18n="khoTitle">Danh Sách Dụng Cụ STEM</h2>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative flex-1 md:w-64">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2" style="color:var(--on-bg-soft)"></i>
-                        <input type="text" id="search-input" oninput="renderItems()" data-i18n-ph="searchPh" placeholder="Tìm tên thiết bị..." class="search-field">
+            <section class="hero">
+                <div>
+                    <p class="eyebrow" data-i18n="eyebrow">CLB STEM THTH – ĐHSP</p>
+                    <h1 class="display" data-i18n="heroTitle">Quản Lý Kho & Ghi Chú</h1>
+                    <p class="lede" data-i18n="heroDesc">Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.</p>
+                    <div class="hero-actions">
+                        <button type="button" class="btn btn-solid" onclick="switchTab('kho', true)"><span data-i18n="tabKho">Kho Thiết Bị</span> <span aria-hidden="true">→</span></button>
+                        <button type="button" class="btn" onclick="switchTab('nhatky', true)" data-i18n="tabNhatky">Nhật Ký Mượn Trả</button>
                     </div>
-                    <!-- NÚT THÊM DỤNG CỤ (CHỈ CHO ADMIN) -->
-                    <button id="btn-add-item" onclick="openModal('add-modal')" class="hidden btn-light !py-2.5 !px-4 !text-sm">
-                        <i class="fa-solid fa-plus"></i> <span data-i18n="addItem">Thêm Dụng Cụ</span>
-                    </button>
+                    <p class="sync"><span data-i18n="lastUpdated">Cập nhật lần cuối:</span> <b id="last-updated-time">...</b></p>
                 </div>
-            </div>
+                <figure class="hero-fig">
+                    <img src="./CLB.jpg" alt="STEM Club" onerror="this.onerror=null;this.src='./STEM_THTHDHSP_LOGO.png'">
+                </figure>
+            </section>
 
-            <!-- Filter Badges -->
-            <div id="filter-container" class="flex flex-wrap gap-2">
-                <button onclick="setFilter('all')" id="filter-all" class="chip active" data-i18n="fAll">Tất cả</button>
-                <button onclick="setFilter('available')" id="filter-available" class="chip" data-i18n="fAvail">Sẵn sàng cho mượn</button>
-                <button onclick="setFilter('out')" id="filter-out" class="chip" data-i18n="fOut">Đã mượn hết</button>
-                <button onclick="setFilter('fixed')" id="filter-fixed" class="chip" data-i18n="fFixed">Cố định</button>
-                <button onclick="setFilter('broken')" id="filter-broken" class="chip" data-i18n="fBroken">Đang sửa chữa</button>
-            </div>
+            <!-- STATS -->
+            <section class="stats">
+                <div class="stat"><div class="stat-num" id="stat-loai">0</div><div class="stat-lbl" data-i18n="statLoai">Tổng loại dụng cụ</div></div>
+                <div class="stat"><div class="stat-num" id="stat-muon">0</div><div class="stat-lbl" data-i18n="statMuon">Số lượng đồ đang mượn</div></div>
+                <div class="stat"><div class="stat-num" id="stat-tong">0</div><div class="stat-lbl" data-i18n="statTong">Tổng số lượng thiết bị gốc</div></div>
+            </section>
 
-            <!-- Product Grid -->
-            <div id="equipment-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
-        </main>
-
-        <!-- TAB 2: NHẬT KÝ MƯỢN TRẢ -->
-        <main id="tab-nhatky" class="space-y-6 hidden">
-            <div class="flex items-center gap-2 text-2xl font-bold section-title">
-                <i class="fa-solid fa-id-card accent"></i>
-                <h2 data-i18n="logTitle">Theo Dõi Mượn & Trả</h2>
-            </div>
-
-            <div class="card-bg rounded-2xl overflow-x-auto">
-                <table class="w-full text-left text-sm whitespace-nowrap">
-                    <thead class="table-head uppercase text-xs">
-                        <tr>
-                            <th class="p-4" data-i18n="thName">Họ và tên</th>
-                            <th class="p-4" data-i18n="thClass">Lớp</th>
-                            <th class="p-4" data-i18n="thItem">Món đồ mượn</th>
-                            <th class="p-4" data-i18n="thQty">Số lượng</th>
-                            <th class="p-4" data-i18n="thPurpose">Mục đích mượn</th>
-                            <th class="p-4" data-i18n="thBorrowDate">Ngày mượn</th>
-                            <th class="p-4" data-i18n="thReturnDate">Ngày trả (Dự kiến)</th>
-                            <th class="p-4" data-i18n="thStatus">Trạng thái</th>
-                            <th class="p-4" data-i18n="thNote">Ghi chú khi trả</th>
-                            <th class="p-4" data-i18n="thProof">Minh chứng trả đồ</th>
-                            <th class="p-4 text-center admin-only-col hidden" data-i18n="thAction">Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="logs-table-body" class="row-line"></tbody>
-                </table>
-            </div>
-        </main>
-
-        <!-- TAB 3: GHI CHÚ CLB -->
-        <main id="tab-ghichu" class="space-y-6 hidden">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                <div class="flex items-center gap-2 text-2xl font-bold section-title">
-                    <i class="fa-solid fa-note-sticky accent"></i>
-                    <h2 data-i18n="noteTitle">Sổ Ghi Chú CLB</h2>
-                </div>
-                <button onclick="openNoteModal()" class="btn-light !py-2.5 !px-4 !text-sm">
-                    <i class="fa-solid fa-plus"></i> <span data-i18n="noteNew">Tạo Ghi Chú Mới</span>
-                </button>
-            </div>
-
-            <div id="notes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-        </main>
-
-    </div>
-
-<!-- FOOTER -->
-    <footer class="mt-auto border-t" style="background:#050B16;color:#F8FAFC;border-color:rgba(255,255,255,0.08)">
-        <div class="max-w-7xl mx-auto px-4 md:px-8 pt-12 pb-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b" style="border-color:rgba(255,255,255,0.08)">
-                <!-- Cột 1: Logo & Giới thiệu -->
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 bg-white p-1 flex items-center justify-center overflow-hidden shrink-0">
-                            <img src="./STEM_THTHDHSP_LOGO.png" alt="STEM THTH Logo" class="w-full h-full object-contain" onerror="this.src='https://via.placeholder.com/150?text=STEM'">
+            <div id="content">
+                <!-- TAB 1: KHO -->
+                <section id="tab-kho">
+                    <div class="block-head">
+                        <div><h2 class="h2" data-i18n="khoTitle">Danh Sách Dụng Cụ STEM</h2><p class="sub" data-i18n="khoSub">Chọn thiết bị và đăng ký mượn ngay trên website.</p></div>
+                        <div class="block-actions">
+                            <input type="search" id="search-input" class="field search" oninput="renderItems()" data-i18n-ph="searchPh" placeholder="Tìm tên thiết bị..." aria-label="Search">
+                            <button type="button" id="btn-add-item" class="btn btn-solid btn-sm hidden" onclick="openModal('add-modal')" data-i18n="addItem">Thêm Dụng Cụ</button>
                         </div>
-                        <span class="brand-font text-xl text-white tracking-wide" data-i18n="footerBrand">CLB STEM THTH ĐHSP</span>
-                    </div>
-                    <p class="text-sm text-slate-300 leading-relaxed" data-i18n="footerDesc">
-                        CLB STEM trường Trung học Thực hành Đại học Sư phạm - nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.
-                    </p>
-                </div>
 
-                <!-- Cột 2: Khám phá -->
-                <div class="space-y-4">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <i class="fa-solid fa-compass"></i> <span data-i18n="footerExplore">KHÁM PHÁ</span>
-                    </h4>
-                    <ul class="space-y-2.5 text-sm text-slate-300">
-                        <li>
-                            <a href="#" onclick="switchTab('kho');window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="tabKho">Kho Thiết Bị</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" onclick="switchTab('nhatky');window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="tabNhatky">Nhật Ký Mượn Trả</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" onclick="switchTab('ghichu');window.scrollTo({top:0,behavior:'smooth'});return false;" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="tabGhichu">Ghi Chú CLB</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://ththstem.github.io/STEM_THTHDHSP_PAGE/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-2">
-                                <i class="fa-solid fa-chevron-right text-[10px]"></i> <span data-i18n="footerOfficialSite">Website Chính Thức STEM</span>
-                            </a>
-                        </li>
+                    </div>
+                    <div class="chips" id="filter-container">
+                        <button type="button" class="chip active" id="filter-all" onclick="setFilter('all')" data-i18n="fAll">Tất cả</button>
+                        <button type="button" class="chip" id="filter-available" onclick="setFilter('available')" data-i18n="fAvail">Sẵn sàng cho mượn</button>
+                        <button type="button" class="chip" id="filter-out" onclick="setFilter('out')" data-i18n="fOut">Đã mượn hết</button>
+                        <button type="button" class="chip" id="filter-fixed" onclick="setFilter('fixed')" data-i18n="fFixed">Cố định</button>
+                        <button type="button" class="chip" id="filter-broken" onclick="setFilter('broken')" data-i18n="fBroken">Đang sửa chữa</button>
+                    </div>
+                    <div id="equipment-grid" class="cards eq"></div>
+                </section>
+
+                <!-- TAB 2: NHẬT KÝ -->
+                <section id="tab-nhatky" class="hidden">
+                    <div class="block-head">
+                        <div><h2 class="h2" data-i18n="logTitle">Theo Dõi Mượn & Trả</h2><p class="sub" data-i18n="logSub">Lịch sử mượn trả dụng cụ của CLB, cập nhật theo thời gian thực.</p></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th data-i18n="thName">Họ và tên</th>
+                                    <th data-i18n="thClass">Lớp</th>
+                                    <th data-i18n="thItem">Món đồ mượn</th>
+                                    <th data-i18n="thQty">Số lượng</th>
+                                    <th data-i18n="thPurpose">Mục đích mượn</th>
+                                    <th data-i18n="thBorrowDate">Ngày mượn</th>
+                                    <th data-i18n="thReturnDate">Ngày trả (Dự kiến)</th>
+                                    <th data-i18n="thStatus">Trạng thái</th>
+                                    <th data-i18n="thNote">Ghi chú khi trả</th>
+                                    <th data-i18n="thProof">Minh chứng trả đồ</th>
+                                    <th class="admin-col" data-i18n="thAction">Thao tác</th>
+                                </tr>
+
+                            </thead>
+                            <tbody id="logs-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- TAB 3: GHI CHÚ -->
+                <section id="tab-ghichu" class="hidden">
+                    <div class="block-head">
+                        <div><h2 class="h2" data-i18n="noteTitle">Sổ Ghi Chú CLB</h2><p class="sub" data-i18n="noteSub">Những nội dung cần ghi nhớ của CLB.</p></div>
+                        <div class="block-actions"><button type="button" class="btn btn-solid btn-sm" onclick="openNoteModal()" data-i18n="noteNew">Tạo Ghi Chú Mới</button></div>
+                    </div>
+                    <div id="notes-grid" class="cards nt"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="brand-stripe" aria-hidden="true"></div>
+        <div class="wrap footer-inner">
+            <div class="foot-grid">
+                <div>
+                    <div class="foot-brand">
+                        <span class="brand-mark"><img src="./STEM_THTHDHSP_LOGO.png" alt="STEM Club" onerror="this.onerror=null;this.src='https://via.placeholder.com/150?text=STEM'"></span>
+                        <span class="wm"><b><span class="gl l-s">S</span><span class="gl l-t">T</span><span class="gl l-e">E</span><span class="gl l-m">M</span></b> Club</span>
+                    </div>
+                    <p style="max-width:26rem;line-height:1.7" data-i18n="footDesc">CLB STEM Trường Trung học Thực hành Đại Học Sư Phạm – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.</p>
+                </div>
+                <div>
+                    <p class="foot-h" data-i18n="footExplore">Khám Phá</p>
+
+                    <ul class="foot-list">
+                        <li><button type="button" onclick="switchTab('kho', true)" data-i18n="tabKho">Kho Thiết Bị</button></li>
+                        <li><button type="button" onclick="switchTab('nhatky', true)" data-i18n="tabNhatky">Nhật Ký Mượn Trả</button></li>
+                        <li><button type="button" onclick="switchTab('ghichu', true)" data-i18n="tabGhichu">Ghi Chú CLB</button></li>
+                        <li><a href="https://ththstem.github.io/STEM_THTHDHSP_PAGE/" target="_blank" rel="noopener noreferrer" data-i18n="footWebsite">Website CLB</a></li>
                     </ul>
                 </div>
-
-                <!-- Cột 3: Liên hệ -->
-                <div class="space-y-4">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <i class="fa-solid fa-location-dot"></i> <span data-i18n="footerContact">LIÊN HỆ</span>
-                    </h4>
-                    <ul class="space-y-2.5 text-sm text-slate-300">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-building mt-1 text-slate-400"></i>
-                            <span data-i18n="footerAddress">280 An Dương Vương, Phường Chợ Quán, TP. HCM</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-envelope text-slate-400"></i>
-                            <a href="mailto:ththstem@hcmue.edu.vn" class="hover:text-white transition">ththstem@hcmue.edu.vn</a>
-                        </li>
+                <div>
+                    <p class="foot-h" data-i18n="footContact">Liên Hệ</p>
+                    <ul class="foot-list">
+                        <li data-i18n="footAddr">280 An Dương Vương, Phường Chợ Quán, TP. HCM</li>
+                        <li><a href="mailto:ththstem@hcmue.edu.vn">ththstem@hcmue.edu.vn</a></li>
+                        <li><a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer">facebook.com/STEMthth</a></li>
                     </ul>
                 </div>
-
-                <!-- Cột 4: Mạng xã hội -->
-                <div class="space-y-4">
-                    <h4 class="text-sm font-bold uppercase tracking-wider text-white flex items-center gap-2">
-                        <i class="fa-solid fa-share-nodes"></i> <span data-i18n="footerSocial">MẠNG XÃ HỘI</span>
-                    </h4>
-                    <div>
-                        <a href="https://www.facebook.com/STEMthth?locale=vi_VN" target="_blank" rel="noopener noreferrer" aria-label="Facebook CLB STEM THTH" class="w-10 h-10 rounded-lg flex items-center justify-center text-white transition hover:opacity-80" style="background:#1E293B">
-                            <i class="fa-brands fa-facebook-f text-base"></i>
-                        </a>
-                    </div>
-                </div>
             </div>
-
-            <div class="pt-6 text-sm text-slate-300" data-i18n="footerCopyright">
-                © 2026 Câu Lạc Bộ STEM THTH ĐHSP. All rights reserved.
-            </div>
+            <div class="foot-bottom" data-i18n="footCopy">© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.</div>
         </div>
     </footer>
 
+    <!-- TOAST -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
     <!-- MODAL ĐĂNG NHẬP (giao diện trá hình) -->
-    <div id="admin-login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-sm rounded-2xl p-6 space-y-4 relative">
-            <div class="text-center">
-                <div class="w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2 text-xl border" style="background:rgba(255,177,98,.2);color:#A35139;border-color:rgba(163,81,57,.35)">
-                    <i class="fa-solid fa-paper-plane"></i>
-                </div>
-                <h3 class="text-lg font-bold" data-i18n="loginTitle">Nhắn gửi thông điệp</h3>
-                <p class="text-xs muted" data-i18n="loginSub">Hãy gõ bất kì điều gì bạn muốn</p>
-            </div>
+    <div id="admin-login-modal" class="modal hidden">
+        <div class="modal-box" style="max-width:24rem">
+            <h3 class="modal-title" data-i18n="loginTitle">Nhắn gửi thông điệp</h3>
+            <p class="hint" style="margin:0 0 1.25rem" data-i18n="loginSub">Hãy gõ bất kì điều gì bạn muốn</p>
+            <form onsubmit="handleAdminLogin(event)">
+                <label class="lbl" for="admin-pin-input" data-i18n="loginLabel">Chúc bạn có một ngày vui vẻ</label>
+                <input type="password" id="admin-pin-input" required data-i18n-ph="loginPh" placeholder="hé lô bạn có vui hong" class="field" autocomplete="off">
+                <div class="modal-actions">
 
-            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                <div>
-                    <label class="lbl" data-i18n="loginLabel">Chúc bạn có một ngày vui vẻ</label>
-                    <input type="password" id="admin-pin-input" required data-i18n-ph="loginPh" placeholder="hé lô bạn có vui hong" class="field font-mono tracking-wider">
-                </div>
-
-                <div class="flex gap-3">
-                    <button type="button" onclick="closeModal('admin-login-modal')" class="flex-1 btn-ghost py-2 text-xs" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 btn-primary py-2 text-xs" data-i18n="confirm">Xác Nhận</button>
+                    <button type="button" class="btn btn-sm" onclick="closeModal('admin-login-modal')" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="btn btn-solid btn-sm" data-i18n="confirm">Xác Nhận</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL THÊM DỤNG CỤ -->
-    <div id="add-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 relative">
-            <h3 class="text-xl font-bold" data-i18n="addTitle">Thêm Thiết Bị STEM Mới</h3>
-            <form id="add-form" onsubmit="handleAddItem(event)" class="space-y-4">
+    <div id="add-modal" class="modal hidden">
+        <div class="modal-box">
+            <h3 class="modal-title" style="margin-bottom:1.1rem" data-i18n="addTitle">Thêm Thiết Bị STEM Mới</h3>
+            <form id="add-form" onsubmit="handleAddItem(event)" class="stack">
                 <div>
-                    <label class="lbl" data-i18n="addName">Tên thiết bị / dụng cụ</label>
-                    <input type="text" id="item-name" required data-i18n-ph="addNamePh" placeholder="Ví dụ: Máy in 3D Creality..." class="field">
+                    <label class="lbl" for="item-name" data-i18n="addName">Tên thiết bị / dụng cụ</label>
+                    <input type="text" id="item-name" required maxlength="120" data-i18n-ph="addNamePh" placeholder="Ví dụ: Máy in 3D Creality..." class="field">
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="addQty">Tổng (Tối thiểu 1)</label>
-                    <input type="number" id="item-qty" min="1" value="1" required class="field">
+                    <label class="lbl" for="item-qty" data-i18n="addQty">Tổng (Tối thiểu 1)</label>
+                    <input type="number" id="item-qty" min="1" max="9999" value="1" required class="field">
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="addStatus">Trạng thái ban đầu</label>
+                    <label class="lbl" for="item-status" data-i18n="addStatus">Trạng thái ban đầu</label>
                     <select id="item-status" class="field">
                         <option value="Cho mượn" data-i18n="optLend">Cho mượn</option>
                         <option value="Cố định" data-i18n="optFixed">Cố định (Không mượn)</option>
@@ -491,185 +456,175 @@
                     </select>
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="addImg">Tải ảnh dụng cụ</label>
-                    <div class="relative">
-                        <input type="file" id="item-img-file" accept="image/*" onchange="previewImage(event)" class="hidden">
-                        <label for="item-img-file" class="w-full border border-dashed rounded-xl p-3 flex items-center justify-center gap-2 cursor-pointer muted hover:opacity-80 transition" style="border-color:var(--line);background:var(--field)">
-                            <i class="fa-solid fa-cloud-arrow-up text-base"></i>
-                            <span id="file-label-text" class="text-xs truncate" data-i18n="addImgPh">Chọn tệp ảnh từ máy...</span>
-                        </label>
-                    </div>
+                    <span class="lbl" data-i18n="addImg">Tải ảnh dụng cụ</span>
+                    <label class="upload" for="item-img-file"><span id="file-label-text" data-i18n="addImgPh">Chọn tệp ảnh từ máy...</span></label>
+                    <input type="file" id="item-img-file" accept="image/*" onchange="previewImage(event)" class="sr-only">
+
                 </div>
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('add-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 btn-primary py-2.5 text-sm" data-i18n="addSubmit">Thêm Vào Kho</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-sm" onclick="closeModal('add-modal')" data-i18n="cancel">Hủy</button>
+                    <button type="submit" id="add-submit" class="btn btn-solid btn-sm" data-i18n="addSubmit">Thêm Vào Kho</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL MƯỢN ĐỒ -->
-    <div id="borrow-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
-            <div>
-                <h3 class="text-xl font-bold mb-1" data-i18n="borrowTitle">Đăng Ký Mượn Dụng Cụ</h3>
-                <p id="borrow-item-title" class="text-xs font-semibold link-c">Mượn: ... (Tối đa mượn: 0)</p>
-            </div>
-            <form id="borrow-form" onsubmit="handleBorrowSubmit(event)" class="space-y-3.5">
+    <div id="borrow-modal" class="modal hidden">
+        <div class="modal-box">
+            <h3 class="modal-title" data-i18n="borrowTitle">Đăng Ký Mượn Dụng Cụ</h3>
+            <p id="borrow-item-title" class="modal-sub"></p>
+            <form id="borrow-form" onsubmit="handleBorrowSubmit(event)" class="stack">
                 <input type="hidden" id="borrow-item-id">
-                <div>
-                    <label class="lbl" data-i18n="thName">Họ và tên</label>
-                    <input type="text" id="borrow-name" required data-i18n-ph="borrowNamePh" placeholder="Nhập Họ và tên..." class="field">
+                <div class="grid2">
+                    <div>
+                        <label class="lbl" for="borrow-name" data-i18n="thName">Họ và tên</label>
+                        <input type="text" id="borrow-name" required maxlength="80" data-i18n-ph="borrowNamePh" placeholder="Nhập Họ và tên..." class="field">
+                    </div>
+                    <div>
+                        <label class="lbl" for="borrow-class" data-i18n="thClass">Lớp</label>
+                        <input type="text" id="borrow-class" required maxlength="20" data-i18n-ph="borrowClassPh" placeholder="Vd: 10.1, 11A2..." class="field">
+                    </div>
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="thClass">Lớp</label>
-                    <input type="text" id="borrow-class" required data-i18n-ph="borrowClassPh" placeholder="Vd: 10.1, 11A2..." class="field">
-                </div>
-                <div>
-                    <label id="borrow-max-label" class="lbl">Số lượng mượn (Tối đa: 0)</label>
+                    <label id="borrow-max-label" class="lbl" for="borrow-qty">Số lượng mượn</label>
                     <input type="number" id="borrow-qty" min="1" value="1" required class="field">
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="thPurpose">Mục đích mượn</label>
-                    <textarea id="borrow-purpose" rows="2" data-i18n-ph="borrowPurposePh" placeholder="Vd: Làm dự án xe dò đường..." class="field resize-none"></textarea>
+                    <label class="lbl" for="borrow-purpose" data-i18n="thPurpose">Mục đích mượn</label>
+
+                    <textarea id="borrow-purpose" rows="2" maxlength="300" data-i18n-ph="borrowPurposePh" placeholder="Vd: Làm dự án xe dò đường..." class="field"></textarea>
                 </div>
-                <div>
-                    <label class="lbl" data-i18n="borrowDateLbl">Ngày mượn (Hôm nay)</label>
-                    <input type="date" id="borrow-date" required class="field">
+                <div class="grid2">
+                    <div>
+                        <label class="lbl" for="borrow-date" data-i18n="borrowDateLbl">Ngày mượn (Hôm nay)</label>
+                        <input type="date" id="borrow-date" required class="field" onchange="syncReturnMin()">
+                    </div>
+                    <div>
+                        <label class="lbl" for="borrow-return-date" data-i18n="thReturnDate">Ngày trả (Dự kiến)</label>
+                        <input type="date" id="borrow-return-date" required class="field">
+                    </div>
                 </div>
-                <div>
-                    <label class="lbl" data-i18n="thReturnDate">Ngày trả (Dự kiến)</label>
-                    <input type="date" id="borrow-return-date" required class="field">
-                </div>
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('borrow-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 btn-primary py-2.5 text-sm" data-i18n="borrowSubmit">Xác Nhận Mượn</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-sm" onclick="closeModal('borrow-modal')" data-i18n="cancel">Hủy</button>
+                    <button type="submit" id="borrow-submit" class="btn btn-solid btn-sm" data-i18n="borrowSubmit">Xác Nhận Mượn</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL TRẢ ĐỒ -->
-    <div id="return-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-md rounded-2xl p-6 space-y-5 relative">
-            <div>
-                <h3 class="text-xl font-bold mb-1" data-i18n="returnTitle">Cập Nhật Trả Đồ</h3>
-                <p id="return-item-info" class="text-xs font-semibold link-c">Người mượn: ...</p>
-            </div>
-            <form id="return-form" onsubmit="handleReturnSubmit(event)" class="space-y-4">
+    <div id="return-modal" class="modal hidden">
+        <div class="modal-box">
+            <h3 class="modal-title" data-i18n="returnTitle">Cập Nhật Trả Đồ</h3>
+            <p id="return-item-info" class="modal-sub"></p>
+            <form id="return-form" onsubmit="handleReturnSubmit(event)" class="stack">
                 <input type="hidden" id="return-log-id">
-                <div class="p-3.5 rounded-xl border flex items-center justify-between" style="background:var(--field);border-color:var(--line)">
-                    <span class="text-xs font-medium" data-i18n="returnStatusLbl">Trạng thái trả đồ:</span>
-                    <label class="relative inline-flex items-center cursor-pointer">
-                        <input type="checkbox" id="return-toggle-status" class="sr-only peer" onchange="toggleStatusText(this)">
-                        <div class="w-11 h-6 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600" style="background:#C9C1B1"></div>
-                        <span id="toggle-label" class="ml-2.5 text-xs font-bold" style="color:#A35139">Đang mượn</span>
+                <div class="switch-row">
+                    <span class="lbl" style="margin:0" data-i18n="returnStatusLbl">Trạng thái trả đồ:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="return-toggle-status" onchange="toggleStatusText()">
+                        <span class="track"></span>
+
+                        <span id="toggle-label">Đang mượn</span>
                     </label>
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="returnImgLbl">Tải ảnh minh chứng khi trả đồ</label>
-                    <div class="relative">
-                        <input type="file" id="return-img-file" accept="image/*" onchange="previewReturnImage(event)" class="hidden">
-                        <label for="return-img-file" class="w-full border border-dashed rounded-xl p-3 flex flex-col items-center justify-center gap-2 cursor-pointer muted hover:opacity-80 transition min-h-[100px]" style="border-color:var(--line);background:var(--field)">
-                            <div id="return-img-preview-box" class="hidden w-full h-28 mb-1 rounded-lg overflow-hidden">
-                                <img id="return-img-preview" src="" class="w-full h-full object-cover">
-                            </div>
-                            <div id="return-upload-placeholder" class="flex items-center gap-2">
-                                <i class="fa-solid fa-camera text-base link-c"></i>
-                                <span id="return-file-label" class="text-xs truncate" data-i18n="returnImgPh">Chọn hoặc chụp ảnh...</span>
-                            </div>
-                        </label>
-                    </div>
+                    <span class="lbl" data-i18n="returnImgLbl">Tải ảnh minh chứng khi trả đồ</span>
+                    <label class="upload" for="return-img-file" style="flex-direction:column">
+                        <img id="return-img-preview" class="upload-prev hidden" src="" alt="">
+                        <span id="return-file-label" data-i18n="returnImgPh">Chọn hoặc chụp ảnh...</span>
+                    </label>
+                    <input type="file" id="return-img-file" accept="image/*" onchange="previewReturnImage(event)" class="sr-only">
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="returnNoteLbl">Ghi chú tình trạng đồ</label>
-                    <textarea id="return-note" rows="2" data-i18n-ph="returnNotePh" placeholder="Ví dụ: Trả đủ dây cáp..." class="field resize-none"></textarea>
+                    <label class="lbl" for="return-note" data-i18n="returnNoteLbl">Ghi chú tình trạng đồ</label>
+                    <textarea id="return-note" rows="2" maxlength="300" data-i18n-ph="returnNotePh" placeholder="Ví dụ: Trả đủ dây cáp..." class="field"></textarea>
                 </div>
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('return-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 btn-primary py-2.5 text-sm" data-i18n="saveChanges">Lưu Thay Đổi</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-sm" onclick="closeModal('return-modal')" data-i18n="cancel">Hủy</button>
+                    <button type="submit" id="return-submit" class="btn btn-solid btn-sm" data-i18n="saveChanges">Lưu Thay Đổi</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- MODAL GHI CHÚ -->
-    <div id="note-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
-        <div class="card-bg w-full max-w-lg rounded-2xl p-6 space-y-5 relative">
-            <h3 id="note-modal-title" class="text-xl font-bold link-c">Thêm Ghi Chú Mới</h3>
-            <form id="note-form" onsubmit="handleSaveNote(event)" class="space-y-4">
+    <div id="note-modal" class="modal hidden">
+        <div class="modal-box wide">
+            <h3 id="note-modal-title" class="modal-title" style="margin-bottom:1.1rem">Thêm Ghi Chú Mới</h3>
+            <form id="note-form" onsubmit="handleSaveNote(event)" class="stack">
                 <input type="hidden" id="note-id">
                 <div>
-                    <label class="lbl" data-i18n="noteTitleLbl">Tiêu đề ghi chú</label>
-                    <input type="text" id="note-title" required data-i18n-ph="noteTitlePh" placeholder="Ví dụ: Lịch họp ban chủ nhiệm..." class="field">
+                    <label class="lbl" for="note-title" data-i18n="noteTitleLbl">Tiêu đề ghi chú</label>
+                    <input type="text" id="note-title" required maxlength="150" data-i18n-ph="noteTitlePh" placeholder="Ví dụ: Lịch họp ban chủ nhiệm..." class="field">
+
                 </div>
                 <div>
-                    <label class="lbl" data-i18n="noteContentLbl">Nội dung ghi chú</label>
-                    <textarea id="note-content" rows="6" required data-i18n-ph="noteContentPh" placeholder="Nhập nội dung chi tiết..." class="field resize-none"></textarea>
+                    <label class="lbl" for="note-content" data-i18n="noteContentLbl">Nội dung ghi chú</label>
+                    <textarea id="note-content" rows="6" required maxlength="3000" data-i18n-ph="noteContentPh" placeholder="Nhập nội dung chi tiết..." class="field"></textarea>
                 </div>
-                <div class="flex gap-3 pt-2">
-                    <button type="button" onclick="closeModal('note-modal')" class="flex-1 btn-ghost py-2.5 text-sm" data-i18n="cancel">Hủy</button>
-                    <button type="submit" class="flex-1 btn-flame py-2.5 rounded-xl text-sm" data-i18n="noteSave">Lưu Ghi Chú</button>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-sm" onclick="closeModal('note-modal')" data-i18n="cancel">Hủy</button>
+                    <button type="submit" class="btn btn-solid btn-sm" data-i18n="noteSave">Lưu Ghi Chú</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- FIREBASE SDK MODULAR & LOGIC CHÍNH -->
+    <!-- FIREBASE + LOGIC -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, onValue, set, remove, push } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, onValue, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        // CẤU HÌNH FIREBASE DATABASE CỦA BẠN
         const firebaseConfig = {
             databaseURL: "https://clb-stem-thth-quanlydungcu-default-rtdb.asia-southeast1.firebasedatabase.app"
         };
-
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // HASH SHA-256 PIN ADMIN
         const ADMIN_PIN_HASH = "c6f79918cdb313adf1017aece79c61f17fb7ce934ed56a3deb0e7d1d4f1f502a";
+        const LOGO = './STEM_THTHDHSP_LOGO.png';
 
         let isAdmin = false;
-        let items = [];
-        let logs = [];
-        let notes = [];
+        let items = [], logs = [], notes = [];
         let lastUpdated = '';
         let currentTab = 'kho';
         let activeFilter = 'all';
+
         let selectedImgBase64 = null;
         let selectedReturnImgBase64 = null;
 
-        /* ================= SONG NGỮ (i18n) ================= */
+        const $ = (id) => document.getElementById(id);
+
+        /* ================= SONG NGỮ ================= */
         const I18N = {
             vi: {
+                pageTitle: 'STEM Club | Quản Lý Kho Thiết Bị',
+                brandSub: 'Quản lý kho thiết bị',
                 tabKho: 'Kho Thiết Bị', tabNhatky: 'Nhật Ký Mượn Trả', tabGhichu: 'Ghi Chú CLB',
                 authIn: 'Nhắn gửi thông điệp', authOut: 'Chúc bạn may mắn',
-                heroTitle: 'Quản Lý Kho & Ghi Chú',
-                syncLine: 'Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.',
+                menuOpen: 'Menu', menuClose: 'Đóng', themeDark: 'Chế độ tối', themeLight: 'Chế độ sáng',
+                eyebrow: 'CLB STEM THTH – ĐHSP', heroTitle: 'Quản Lý Kho & Ghi Chú',
+                heroDesc: 'Đây là website quản lý dụng cụ của CLB STEM THTH ĐHSP, các bạn có thể mượn/trả dụng cụ tại đây, bất kì thắc mắc gì xin hãy liên hệ Ban chủ nhiệm.',
                 lastUpdated: 'Cập nhật lần cuối:', waiting: 'Chờ dữ liệu...',
                 statLoai: 'Tổng loại dụng cụ', statMuon: 'Số lượng đồ đang mượn', statTong: 'Tổng số lượng thiết bị gốc',
-                khoTitle: 'Danh Sách Dụng Cụ STEM', searchPh: 'Tìm tên thiết bị...', addItem: 'Thêm Dụng Cụ',
+                khoTitle: 'Danh Sách Dụng Cụ STEM', khoSub: 'Chọn thiết bị và đăng ký mượn ngay trên website.',
+                searchPh: 'Tìm tên thiết bị...', addItem: 'Thêm Dụng Cụ',
                 fAll: 'Tất cả', fAvail: 'Sẵn sàng cho mượn', fOut: 'Đã mượn hết', fFixed: 'Cố định', fBroken: 'Đang sửa chữa',
-                logTitle: 'Theo Dõi Mượn & Trả',
+                logTitle: 'Theo Dõi Mượn & Trả', logSub: 'Lịch sử mượn trả dụng cụ của CLB, cập nhật theo thời gian thực.',
                 thName: 'Họ và tên', thClass: 'Lớp', thItem: 'Món đồ mượn', thQty: 'Số lượng', thPurpose: 'Mục đích mượn',
                 thBorrowDate: 'Ngày mượn', thReturnDate: 'Ngày trả (Dự kiến)', thStatus: 'Trạng thái',
                 thNote: 'Ghi chú khi trả', thProof: 'Minh chứng trả đồ', thAction: 'Thao tác',
-                noteTitle: 'Sổ Ghi Chú CLB', noteNew: 'Tạo Ghi Chú Mới',
-                footerBrand: 'CLB STEM THTH ĐHSP',
-                footerDesc: 'CLB STEM trường Trung học Thực hành Đại học Sư phạm - nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.',
-                footerExplore: 'KHÁM PHÁ',
-                footerHome: 'Trang chủ',
-                footerActivities: 'Hoạt động Gần Đây',
-                footerProducts: 'Sản phẩm Kỹ thuật',
-                footerContact: 'LIÊN HỆ',
-                footerAddress: '280 An Dương Vương, Phường Chợ Quán, TP. HCM',
-                footerSocial: 'MẠNG XÃ HỘI',
-                footerCopyright: '© 2026 Câu Lạc Bộ STEM THTH ĐHSP. All rights reserved.',
+                noteTitle: 'Sổ Ghi Chú CLB', noteSub: 'Những nội dung cần ghi nhớ của CLB.', noteNew: 'Tạo Ghi Chú Mới',
+                footDesc: 'CLB STEM Trường Trung học Thực hành Đại Học Sư Phạm – nơi khơi nguồn đam mê sáng tạo khoa học và công nghệ dành cho học sinh.',
+                footExplore: 'Khám Phá', footWebsite: 'Website CLB',
+                footContact: 'Liên Hệ', footAddr: '280 An Dương Vương, Phường Chợ Quán, TP. HCM',
+                footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
                 loginTitle: 'Nhắn gửi thông điệp', loginSub: 'Hãy gõ bất kì điều gì bạn muốn',
                 loginLabel: 'Chúc bạn có một ngày vui vẻ', loginPh: 'hé lô bạn có vui hong',
                 cancel: 'Hủy', confirm: 'Xác Nhận',
+
                 addTitle: 'Thêm Thiết Bị STEM Mới', addName: 'Tên thiết bị / dụng cụ', addNamePh: 'Ví dụ: Máy in 3D Creality...',
                 addQty: 'Tổng (Tối thiểu 1)', addStatus: 'Trạng thái ban đầu',
                 optLend: 'Cho mượn', optFixed: 'Cố định (Không mượn)', optBroken: 'Đang hư / Cần sửa chữa',
@@ -682,44 +637,43 @@
                 noteTitleLbl: 'Tiêu đề ghi chú', noteTitlePh: 'Ví dụ: Lịch họp ban chủ nhiệm...',
                 noteContentLbl: 'Nội dung ghi chú', noteContentPh: 'Nhập nội dung chi tiết...', noteSave: 'Lưu Ghi Chú',
                 noteModalAdd: 'Thêm Ghi Chú Mới', noteModalEdit: 'Chỉnh Sửa Ghi Chú',
-                stBorrowing: 'Đang mượn', stReturned: 'Đã trả',
+                stBorrowing: 'Đang mượn', stReturned: 'Đã trả', stOverdue: 'Quá hạn',
                 badgeFixed: 'Cố định', badgeBroken: 'Đang sửa', badgeReady: 'Sẵn sàng', badgeOut: 'Đã mượn hết',
                 totalStock: 'Tổng kho:', borrowing: 'Đang mượn:', btnBorrow: 'Mượn Thiết Bị', btnNoBorrow: 'Không Thể Mượn',
                 noItems: 'Không tìm thấy thiết bị nào phù hợp!', noLogs: 'Chưa có dữ liệu mượn trả nào.', noNotes: 'Chưa có ghi chú nào trong sổ.',
-                viewImg: 'Xem ảnh', none: 'Không có', btnReturn: 'Trả', updated: 'Cập nhật:', unknown: 'Chưa rõ',
+                viewImg: 'Xem ảnh', none: 'Không có', btnReturn: 'Cập nhật', pEdit: 'Sửa', pDel: 'Xóa', updated: 'Cập nhật:', unknown: 'Chưa rõ',
                 borrowItemTitle: (n, a) => `Mượn: ${n} (Sẵn có: ${a})`, borrowMax: (a) => `Số lượng mượn (Tối đa: ${a})`,
                 returnInfo: (b, n) => `Người mượn: ${b} (${n})`,
-                // Các thông báo trá hình
-                alLogout: 'Chúc bạn may mắn!',
-                alPinBad: 'Chúc bạn có một ngày vui vẻ',
-                alNoteTab: 'Chúc bạn có một ngày vui vẻ',
-                alNoteAdmin: 'Chúc bạn có một ngày vui vẻ',
-                alQty: 'Số lượng vượt quá giới hạn sẵn có!',
+                alLogout: 'Chúc bạn may mắn!', alPinBad: 'Chúc bạn có một ngày vui vẻ', alNoteTab: 'Chúc bạn có một ngày vui vẻ',
+                alQty: 'Số lượng vượt quá giới hạn sẵn có!', alDate: 'Ngày trả không được trước ngày mượn.',
+                alItemBorrowed: 'Dụng cụ này đang có người mượn, hãy cập nhật trả đồ trước khi xóa.',
+                alSaveFail: (m) => 'Lưu thất bại!\nMã lỗi: ' + m, alSaved: 'Đã lưu.',
                 cfDelItem: 'Bạn có chắc chắn muốn xóa dụng cụ này khỏi hệ thống?', cfDelLog: 'Bạn có chắc chắn muốn xóa dòng nhật ký này?',
                 cfDelNote: 'Bạn muốn xóa ghi chú này?'
             },
             en: {
+                pageTitle: 'STEM Club | Equipment Inventory',
+                brandSub: 'Equipment inventory',
                 tabKho: 'Equipment', tabNhatky: 'Borrow Log', tabGhichu: 'Club Notes',
                 authIn: 'Send a message', authOut: 'Good luck',
-                heroTitle: 'Inventory & Notes',
-                syncLine: 'This is the equipment management website of STEM Club - Experimental High School HCMUE. You can borrow or return equipment here; for any inquiries, please contact the Executive Board.',
+                menuOpen: 'Menu', menuClose: 'Close', themeDark: 'Dark mode', themeLight: 'Light mode',
+
+                eyebrow: 'STEM Club – Experimental High School HCMUE', heroTitle: 'Inventory & Notes',
+                heroDesc: 'This is the equipment management website of STEM Club. You can borrow or return equipment here; for any inquiries, please contact the Executive Board.',
                 lastUpdated: 'Last updated:', waiting: 'Waiting for data...',
                 statLoai: 'Equipment types', statMuon: 'Items currently borrowed', statTong: 'Total original quantity',
-                khoTitle: 'STEM Equipment List', searchPh: 'Search equipment...', addItem: 'Add Equipment',
+                khoTitle: 'STEM Equipment List', khoSub: 'Pick an item and register to borrow it right on the website.',
+                searchPh: 'Search equipment...', addItem: 'Add Equipment',
                 fAll: 'All', fAvail: 'Available', fOut: 'All borrowed', fFixed: 'Fixed', fBroken: 'Under repair',
-                logTitle: 'Borrow & Return Tracking',
+                logTitle: 'Borrow & Return Tracking', logSub: 'The club’s borrowing history, updated in real time.',
                 thName: 'Full name', thClass: 'Class', thItem: 'Item borrowed', thQty: 'Quantity', thPurpose: 'Purpose',
                 thBorrowDate: 'Borrow date', thReturnDate: 'Return date (Expected)', thStatus: 'Status',
                 thNote: 'Return note', thProof: 'Return proof', thAction: 'Actions',
-                noteTitle: 'Club Notebook', noteNew: 'New Note',
-                footerBrand: 'STEM Club - Experimental High School HCMUE',
-                footerDesc: 'STEM Club of Experimental High School HCMUE - igniting students’ passion for science and technology innovation.',
-                footerExplore: 'EXPLORE',
-                footerOfficialSite: 'STEM Official Website',
-                footerContact: 'CONTACT',
-                footerAddress: '280 An Duong Vuong, Cho Quan Ward, Ho Chi Minh City',
-                footerSocial: 'SOCIAL MEDIA',
-                footerCopyright: '© 2026 STEM Club - Experimental High School HCMUE. All rights reserved.',
+                noteTitle: 'Club Notebook', noteSub: 'Things the club needs to keep in mind.', noteNew: 'New Note',
+                footDesc: 'STEM Club of Experimental High School HCMUE – igniting students’ passion for science, technology and creativity.',
+                footExplore: 'Explore', footWebsite: 'Club Website',
+                footContact: 'Contact', footAddr: '280 An Duong Vuong, Cho Quan Ward, Ho Chi Minh City',
+                footCopy: '© 2026 STEM Club – Experimental High School HCMUE. All rights reserved.',
                 loginTitle: 'Send a message', loginSub: 'Type anything you want',
                 loginLabel: 'Have a nice day', loginPh: 'hello, are you happy?',
                 cancel: 'Cancel', confirm: 'Confirm',
@@ -735,591 +689,536 @@
                 noteTitleLbl: 'Note title', noteTitlePh: 'e.g. Board meeting schedule...',
                 noteContentLbl: 'Note content', noteContentPh: 'Enter detailed content...', noteSave: 'Save Note',
                 noteModalAdd: 'Add New Note', noteModalEdit: 'Edit Note',
-                stBorrowing: 'Borrowing', stReturned: 'Returned',
+                stBorrowing: 'Borrowing', stReturned: 'Returned', stOverdue: 'Overdue',
+
                 badgeFixed: 'Fixed', badgeBroken: 'Repairing', badgeReady: 'Available', badgeOut: 'All borrowed',
                 totalStock: 'In stock:', borrowing: 'Borrowed:', btnBorrow: 'Borrow', btnNoBorrow: 'Unavailable',
                 noItems: 'No matching equipment found!', noLogs: 'No borrow/return records yet.', noNotes: 'No notes yet.',
-                viewImg: 'View photo', none: 'None', btnReturn: 'Return', updated: 'Updated:', unknown: 'Unknown',
+                viewImg: 'View photo', none: 'None', btnReturn: 'Update', pEdit: 'Edit', pDel: 'Delete', updated: 'Updated:', unknown: 'Unknown',
                 borrowItemTitle: (n, a) => `Borrow: ${n} (Available: ${a})`, borrowMax: (a) => `Quantity (Max: ${a})`,
                 returnInfo: (b, n) => `Borrower: ${b} (${n})`,
-                // Disguised messages
-                alLogout: 'Good luck!',
-                alPinBad: 'Have a nice day',
-                alNoteTab: 'Have a nice day',
-                alNoteAdmin: 'Have a nice day',
-                alQty: 'Quantity exceeds available stock!',
+                alLogout: 'Good luck!', alPinBad: 'Have a nice day', alNoteTab: 'Have a nice day',
+                alQty: 'Quantity exceeds available stock!', alDate: 'The return date cannot be before the borrow date.',
+                alItemBorrowed: 'This item is currently borrowed. Please update its return before deleting.',
+                alSaveFail: (m) => 'Save failed!\nError: ' + m, alSaved: 'Saved.',
                 cfDelItem: 'Are you sure you want to delete this equipment?', cfDelLog: 'Are you sure you want to delete this log entry?',
                 cfDelNote: 'Delete this note?'
             }
         };
         let lang = 'vi';
         try { lang = localStorage.getItem('stem_lang') || 'vi'; } catch (e) {}
-        let theme = 'dark';
-        try { theme = localStorage.getItem('stem_theme') || 'dark'; } catch (e) {}
+        if (!I18N[lang]) lang = 'vi';
+        let theme = 'light';
+        try { theme = localStorage.getItem('stem_theme_v2') || 'light'; } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = 'light';
 
         function t(key, ...args) {
             const v = (I18N[lang] && I18N[lang][key] !== undefined) ? I18N[lang][key] : I18N.vi[key];
             return typeof v === 'function' ? v(...args) : v;
         }
-        function statusLabel(s) {
-            if (s === 'Đang mượn') return t('stBorrowing');
-            if (s === 'Đã trả') return t('stReturned');
-            return s;
+
+        /* ---------- Tiện ích ---------- */
+        function esc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
-        function applyLang() {
-            document.documentElement.lang = lang;
-            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-            document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-            document.getElementById('lang-label').innerText = lang === 'vi' ? 'VI' : 'EN';
-            const lastUpdatedEl = document.getElementById('last-updated-time');
-            if (lastUpdatedEl) lastUpdatedEl.innerText = lastUpdated || t('waiting');
-            document.getElementById('admin-auth-text').innerText = isAdmin ? t('authOut') : t('authIn');
-            document.getElementById('toggle-label').innerText = document.getElementById('return-toggle-status').checked ? t('stReturned') : t('stBorrowing');
-            document.getElementById('note-modal-title').innerText = document.getElementById('note-id').value ? t('noteModalEdit') : t('noteModalAdd');
-            renderItems(); renderLogs(); renderNotes();
+        function asArray(v) {
+            if (Array.isArray(v)) return v.filter(Boolean);
+            if (v && typeof v === 'object') return Object.values(v).filter(Boolean);
+            return [];
         }
-        window.toggleLang = function() {
-            lang = lang === 'vi' ? 'en' : 'vi';
-            try { localStorage.setItem('stem_lang', lang); } catch (e) {}
-            applyLang();
-        };
-
-        function applyTheme() {
-            document.documentElement.setAttribute('data-theme', theme);
-            document.getElementById('theme-icon').className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        function pad(n) { return String(n).padStart(2, '0'); }
+        function todayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
         }
-        window.toggleTheme = function() {
-            theme = theme === 'dark' ? 'light' : 'dark';
-            try { localStorage.setItem('stem_theme', theme); } catch (e) {}
-            applyTheme();
-        };
+        function fmtDate(s) {
+            const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+            return m ? `${m[3]}/${m[2]}/${m[1]}` : (s || '---');
+        }
+        function getFormattedDateTime() {
+            const n = new Date();
+            return `${pad(n.getHours())}:${pad(n.getMinutes())}:${pad(n.getSeconds())} - ${pad(n.getDate())}/${pad(n.getMonth() + 1)}/${n.getFullYear()}`;
+        }
+        function safeUrl(u) { return /^(data:image\/|https?:\/\/)/i.test(u || '') ? u : ''; }
 
-        // BĂM SHA-256
-        async function hashPIN(pin) {
-            const encoder = new TextEncoder();
-            const data = encoder.encode(pin);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toLowerCase();
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = $('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
         }
 
-        // LẮNG NGHE DỮ LIỆU REALTIME TỪ FIREBASE
-        const dbRef = ref(db, '/');
-        onValue(dbRef, (snapshot) => {
-            const data = snapshot.val() || {};
+        // Nén ảnh để database không bị nặng
+        function compressImage(file, maxW = 900, quality = 0.75) {
+            return new Promise((resolve, reject) => {
 
-            // Xử lý chuyển đổi dữ liệu từ dạng Object sang Array
-            items = data.items ? (Array.isArray(data.items) ? data.items : Object.keys(data.items).map(k => ({...data.items[k], _fbKey: k}))) : [];
-            logs = data.logs ? (Array.isArray(data.logs) ? data.logs : Object.keys(data.logs).map(k => ({...data.logs[k], _fbKey: k}))) : [];
-            notes = data.notes ? (Array.isArray(data.notes) ? data.notes : Object.keys(data.notes).map(k => ({...data.notes[k], _fbKey: k}))) : [];
-            lastUpdated = data.lastUpdated || getFormattedDateTime();
-
-            syncBorrowedCount();
-            const lastUpdatedEl = document.getElementById('last-updated-time');
-            if (lastUpdatedEl) lastUpdatedEl.innerText = lastUpdated;
-
-            renderItems();
-            renderLogs();
-            renderNotes();
-            updateStats();
-        });
-
-        // HÀM ĐỒNG BỘ DỮ LIỆU LÊN FIREBASE
-        async function saveDataToFirebase() {
-            const now = getFormattedDateTime();
-            await set(ref(db, '/'), {
-                items: items,
-                logs: logs,
-                notes: notes,
-                lastUpdated: now
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        let w = img.width, h = img.height;
+                        if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; }
+                        const cv = document.createElement('canvas');
+                        cv.width = w; cv.height = h;
+                        const ctx = cv.getContext('2d');
+                        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(cv.toDataURL('image/jpeg', quality));
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
             });
         }
 
-        function getFormattedDateTime() {
-            const now = new Date();
-            const hours = String(now.getHours()).padStart(2, '0');
-            const minutes = String(now.getMinutes()).padStart(2, '0');
-            const seconds = String(now.getSeconds()).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const year = now.getFullYear();
-            return `${hours}:${minutes}:${seconds} - ${day}/${month}/${year}`;
+        async function hashPIN(pin) {
+            const data = new TextEncoder().encode(pin);
+            const buf = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toLowerCase();
+        }
+
+        /* ---------- Ngôn ngữ / giao diện / menu ---------- */
+        function applyLang() {
+            document.documentElement.lang = lang;
+            document.title = t('pageTitle');
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+            $('lang-vi').classList.toggle('on', lang === 'vi');
+            $('lang-en').classList.toggle('on', lang === 'en');
+            $('last-updated-time').textContent = lastUpdated || t('waiting');
+            $('admin-auth-text').textContent = isAdmin ? t('authOut') : t('authIn');
+            $('theme-btn').textContent = theme === 'dark' ? t('themeLight') : t('themeDark');
+            $('note-modal-title').textContent = $('note-id').value ? t('noteModalEdit') : t('noteModalAdd');
+            toggleStatusText();
+            updateMenuLabel();
+            renderItems(); renderLogs(); renderNotes();
+        }
+        function toggleLang() {
+            lang = lang === 'vi' ? 'en' : 'vi';
+            try { localStorage.setItem('stem_lang', lang); } catch (e) {}
+            applyLang();
+        }
+        function applyTheme() {
+            document.documentElement.setAttribute('data-theme', theme);
+            $('theme-btn').textContent = theme === 'dark' ? t('themeLight') : t('themeDark');
+        }
+        function toggleTheme() {
+            theme = theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('stem_theme_v2', theme); } catch (e) {}
+            applyTheme();
+        }
+        function updateMenuLabel() {
+            const open = $('site-header').classList.contains('open');
+            $('menu-btn').textContent = open ? t('menuClose') : t('menuOpen');
+            $('menu-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        function toggleMenu() {
+            $('site-header').classList.toggle('open');
+
+            updateMenuLabel();
+        }
+
+        /* ---------- Firebase ---------- */
+        onValue(ref(db, '/'), (snapshot) => {
+            const data = snapshot.val() || {};
+            items = asArray(data.items);
+            logs = asArray(data.logs);
+            notes = asArray(data.notes);
+            lastUpdated = data.lastUpdated || '';
+            syncBorrowedCount();
+            $('last-updated-time').textContent = lastUpdated || t('waiting');
+            renderItems(); renderLogs(); renderNotes(); updateStats();
+        }, (error) => {
+            console.error('Firebase read error:', error);
+        });
+
+        async function saveData() {
+            const payload = JSON.parse(JSON.stringify({ items, logs, notes, lastUpdated: getFormattedDateTime() }));
+            try {
+                await update(ref(db, '/'), payload);
+                return true;
+            } catch (err) {
+                console.error('Firebase save error:', err);
+                alert(t('alSaveFail', err.message));
+                return false;
+            }
         }
 
         function syncBorrowedCount() {
-            items.forEach(item => item.borrowed = 0);
+            items.forEach(i => { i.borrowed = 0; });
             logs.forEach(log => {
+
                 if (log.status === 'Đang mượn') {
-                    const item = items.find(i => i.id == log.itemId || i.name === log.itemName);
+                    const item = items.find(i => i.id === log.itemId) || items.find(i => i.name === log.itemName);
                     if (item) item.borrowed += (Number(log.qty) || 1);
                 }
             });
         }
 
-        // XỬ LÝ AUTH (trá hình)
-        window.toggleAdminLogin = function() {
+        function updateStats() {
+            $('stat-loai').textContent = items.length;
+            $('stat-muon').textContent = logs.reduce((a, l) => l.status === 'Đang mượn' ? a + (Number(l.qty) || 1) : a, 0);
+            $('stat-tong').textContent = items.reduce((a, i) => a + (Number(i.totalQty) || 0), 0);
+        }
+
+        /* ---------- Quyền (trá hình) ---------- */
+        function toggleAdminLogin() {
             if (isAdmin) {
                 isAdmin = false;
                 updateAdminUI();
                 alert(t('alLogout'));
                 if (currentTab === 'ghichu') switchTab('kho');
             } else {
-                document.getElementById('admin-pin-input').value = '';
+                $('admin-pin-input').value = '';
                 openModal('admin-login-modal');
+                $('admin-pin-input').focus();
             }
-        };
-
-        window.handleAdminLogin = async function(e) {
+        }
+        async function handleAdminLogin(e) {
             e.preventDefault();
-            const cleanInput = document.getElementById('admin-pin-input').value.trim();
-            const inputHash = await hashPIN(cleanInput);
-
-            if (inputHash === ADMIN_PIN_HASH) {
+            let h = '';
+            try { h = await hashPIN($('admin-pin-input').value.trim()); } catch (err) { console.error(err); }
+            if (h && h === ADMIN_PIN_HASH) {
                 isAdmin = true;
+
                 closeModal('admin-login-modal');
                 updateAdminUI();
-                // Đăng nhập thành công: không hiện thông báo nào để không lộ
             } else {
-                document.getElementById('admin-pin-input').value = '';
+                $('admin-pin-input').value = '';
                 alert(t('alPinBad'));
             }
-        };
-
+        }
         function updateAdminUI() {
-            const btnAuthText = document.getElementById('admin-auth-text');
-            const btnAddItem = document.getElementById('btn-add-item');
-            const lockIconGhiChu = document.getElementById('lock-icon-ghichu');
-            const adminCols = document.querySelectorAll('.admin-only-col');
-
-            if (isAdmin) {
-                btnAuthText.innerText = t('authOut');
-                btnAddItem.classList.remove('hidden');
-                if (lockIconGhiChu) lockIconGhiChu.classList.add('hidden');
-                adminCols.forEach(col => col.classList.remove('hidden'));
-            } else {
-                btnAuthText.innerText = t('authIn');
-                btnAddItem.classList.add('hidden');
-                if (lockIconGhiChu) lockIconGhiChu.classList.remove('hidden');
-                adminCols.forEach(col => col.classList.add('hidden'));
-            }
-
-            renderItems();
-            renderLogs();
-            renderNotes();
+            document.body.classList.toggle('is-admin', isAdmin);
+            $('admin-auth-text').textContent = isAdmin ? t('authOut') : t('authIn');
+            $('btn-add-item').classList.toggle('hidden', !isAdmin);
+            $('lock-ghichu').classList.toggle('hidden', isAdmin);
+            renderItems(); renderLogs(); renderNotes();
         }
 
-        // RENDER GIAO DIỆN KHO
-        window.renderItems = function() {
-            const grid = document.getElementById('equipment-grid');
-            const searchVal = (document.getElementById('search-input')?.value || '').toLowerCase();
-            grid.innerHTML = '';
+        /* ---------- Tab / bộ lọc ---------- */
+        function switchTab(tab, scroll) {
+            if (tab === 'ghichu' && !isAdmin) {
+                alert(t('alNoteTab'));
+                openModal('admin-login-modal');
+                $('admin-pin-input').focus();
+                return;
+            }
+            currentTab = tab;
+            ['kho', 'nhatky', 'ghichu'].forEach(k => {
+                $('tab-' + k).classList.toggle('hidden', k !== tab);
+                $('btn-' + k).classList.toggle('active', k === tab);
+            });
+            $('site-header').classList.remove('open');
+            updateMenuLabel();
+            if (scroll) $('content').scrollIntoView({ behavior: 'smooth' });
+        }
 
-            const filtered = items.filter(item => {
-                const matchesSearch = item.name.toLowerCase().includes(searchVal);
-                if (!matchesSearch) return false;
+        function setFilter(f) {
+            activeFilter = f;
+            ['all', 'available', 'out', 'fixed', 'broken'].forEach(b => $('filter-' + b).classList.toggle('active', b === f));
+            renderItems();
+        }
 
-                const available = item.totalQty - (item.borrowed || 0);
-                if (activeFilter === 'available') return available > 0 && item.status === 'Cho mượn';
-                if (activeFilter === 'out') return available <= 0 && item.status === 'Cho mượn';
+        /* ---------- Kho thiết bị ---------- */
+        function renderItems() {
+            const grid = $('equipment-grid');
+            const q = ($('search-input').value || '').trim().toLowerCase();
+
+            const list = items.filter(item => {
+                if (!String(item.name || '').toLowerCase().includes(q)) return false;
+                const avail = (Number(item.totalQty) || 0) - (item.borrowed || 0);
+                if (activeFilter === 'available') return avail > 0 && item.status === 'Cho mượn';
+                if (activeFilter === 'out') return avail <= 0 && item.status === 'Cho mượn';
                 if (activeFilter === 'fixed') return item.status === 'Cố định';
                 if (activeFilter === 'broken') return item.status === 'Đang hư / Cần sửa chữa';
                 return true;
             });
 
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12" style="color:var(--on-bg-soft)">${t('noItems')}</div>`;
-                return;
-            }
+            if (!list.length) { grid.innerHTML = `<p class="empty">${t('noItems')}</p>`; return; }
 
-            filtered.forEach(item => {
-                const available = Math.max(0, item.totalQty - (item.borrowed || 0));
-                let statusBadge = '';
-                let canBorrow = false;
+            grid.innerHTML = list.map(item => {
+                const total = Number(item.totalQty) || 0;
+                const avail = Math.max(0, total - (item.borrowed || 0));
+                let badge, canBorrow = false;
+                if (item.status === 'Cố định') badge = `<span class="badge b-fixed">${t('badgeFixed')}</span>`;
+                else if (item.status === 'Đang hư / Cần sửa chữa') badge = `<span class="badge b-broken">${t('badgeBroken')}</span>`;
+                else if (avail > 0) { badge = `<span class="badge b-ready">${t('badgeReady')} (${avail})</span>`; canBorrow = true; }
+                else badge = `<span class="badge b-out">${t('badgeOut')}</span>`;
 
-                if (item.status === 'Cố định') {
-                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#2C3B4D;color:#EEE9DF;border-color:#1B2632"><i class="fa-solid fa-lock mr-1"></i>${t('badgeFixed')}</span>`;
-                } else if (item.status === 'Đang hư / Cần sửa chữa') {
-                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#A35139;color:#EEE9DF;border-color:#A35139"><i class="fa-solid fa-wrench mr-1"></i>${t('badgeBroken')}</span>`;
-                } else if (available > 0) {
-                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#FFB162;color:#1B2632;border-color:#FFB162"><i class="fa-solid fa-check mr-1"></i>${t('badgeReady')} (${available})</span>`;
-                    canBorrow = true;
-                } else {
-                    statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md border" style="background:#C9C1B1;color:#1B2632;border-color:#C9C1B1"><i class="fa-solid fa-hand-holding mr-1"></i>${t('badgeOut')}</span>`;
-                }
 
-                const card = document.createElement('div');
-                card.className = 'card-bg rounded-2xl overflow-hidden flex flex-col transition group';
-                card.innerHTML = `
-                    <div class="h-44 relative overflow-hidden flex items-center justify-center p-2" style="background:var(--field)">
-                        <img src="${item.img || 'https://via.placeholder.com/300?text=STEM+THTH'}" alt="${item.name}" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
-                        <div class="absolute top-3 left-3">${statusBadge}</div>
-                        ${isAdmin ? `<button onclick="deleteItem('${item.id}')" class="absolute top-3 right-3 text-white w-8 h-8 rounded-xl flex items-center justify-center transition hover:opacity-90" style="background:#A35139"><i class="fa-solid fa-trash text-xs"></i></button>` : ''}
+                const src = safeUrl(item.img);
+                const img = src
+                    ? `<img src="${esc(src)}" alt="${esc(item.name)}" loading="lazy" onerror="this.onerror=null;this.className='ph';this.src='${LOGO}'">`
+                    : `<img class="ph" src="${LOGO}" alt="${esc(item.name)}" loading="lazy">`;
+                const id = esc(item.id);
+
+                return `
+                <article class="card">
+                    <div class="card-img">
+                        ${img}${badge}
+                        ${isAdmin ? `<div class="admin-tools"><button type="button" class="chip-btn" onclick="deleteItem('${id}')">${t('pDel')}</button></div>` : ''}
                     </div>
-                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-                        <div>
-                            <h3 class="font-bold text-base line-clamp-2">${item.name}</h3>
-                            <p class="text-xs muted mt-1">${t('totalStock')} <b style="color:var(--ink)">${item.totalQty}</b> | ${t('borrowing')} <b class="link-c">${item.borrowed || 0}</b></p>
-                        </div>
-                        <button onclick="openBorrowModal('${item.id}')" ${!canBorrow ? 'disabled' : ''} class="w-full py-2.5 text-xs flex items-center justify-center gap-2 ${canBorrow ? 'btn-primary' : 'btn-disabled'}">
-                            <i class="fa-solid fa-hand-holding"></i> ${canBorrow ? t('btnBorrow') : t('btnNoBorrow')}
-                        </button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        };
+                    <h3 class="card-title clamp2">${esc(item.name)}</h3>
+                    <p class="stock">${t('totalStock')} <b>${total}</b> · ${t('borrowing')} <b>${item.borrowed || 0}</b></p>
+                    <button type="button" class="btn ${canBorrow ? 'btn-solid' : ''} btn-sm btn-block" ${canBorrow ? '' : 'disabled'} onclick="openBorrowModal('${id}')">${canBorrow ? t('btnBorrow') : t('btnNoBorrow')}</button>
+                </article>`;
+            }).join('');
+        }
 
-        // THÊM/XÓA MÓN ĐỒ KHO
-        window.handleAddItem = async function(e) {
+        async function previewImage(e) {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+                selectedImgBase64 = await compressImage(f);
+                $('file-label-text').textContent = f.name;
+            } catch (err) { console.error(err); selectedImgBase64 = null; }
+        }
+        async function handleAddItem(e) {
             e.preventDefault();
-            const name = document.getElementById('item-name').value.trim();
-            const totalQty = parseInt(document.getElementById('item-qty').value);
-            const status = document.getElementById('item-status').value;
+            const name = $('item-name').value.trim();
+            const totalQty = Math.max(1, parseInt($('item-qty').value, 10) || 1);
+            if (!name) return;
 
-            const newItem = {
-                id: 'item_' + Date.now(),
-                name,
-                totalQty,
-                borrowed: 0,
-                status,
-                img: selectedImgBase64 || ''
-            };
-
-            items.push(newItem);
-            await saveDataToFirebase();
-            closeModal('add-modal');
-            document.getElementById('add-form').reset();
-            document.getElementById('file-label-text').innerText = t('addImgPh');
-            selectedImgBase64 = null;
-        };
-
-        window.deleteItem = async function(id) {
-            if (!confirm(t('cfDelItem'))) return;
-            items = items.filter(i => i.id !== id);
-            await saveDataToFirebase();
-        };
-
-        // MƯỢN ĐỒ
-        window.openBorrowModal = function(id) {
+            const btn = $('add-submit');
+            btn.disabled = true;
+            items.push({ id: 'item_' + Date.now(), name, totalQty, borrowed: 0, status: $('item-status').value, img: selectedImgBase64 || '' });
+            const ok = await saveData();
+            btn.disabled = false;
+            if (ok) { closeModal('add-modal'); showToast(t('alSaved')); }
+        }
+        async function deleteItem(id) {
             const item = items.find(i => i.id === id);
             if (!item) return;
+            if ((item.borrowed || 0) > 0) { alert(t('alItemBorrowed')); return; }
+            if (!confirm(t('cfDelItem'))) return;
+            items = items.filter(i => i.id !== id);
+            await saveData();
+        }
 
-            const available = item.totalQty - (item.borrowed || 0);
-            document.getElementById('borrow-item-id').value = item.id;
-            document.getElementById('borrow-item-title').innerText = t('borrowItemTitle', item.name, available);
-            document.getElementById('borrow-max-label').innerText = t('borrowMax', available);
-
-            const qtyInput = document.getElementById('borrow-qty');
-            qtyInput.max = available;
-            qtyInput.value = 1;
-
-            const today = new Date().toISOString().split('T')[0];
-            document.getElementById('borrow-date').value = today;
-
-            openModal('borrow-modal');
-        };
-
-        window.handleBorrowSubmit = async function(e) {
-            e.preventDefault();
-            const itemId = document.getElementById('borrow-item-id').value;
-            const item = items.find(i => i.id === itemId);
+        /* ---------- Mượn đồ ---------- */
+        function syncReturnMin() {
+            const b = $('borrow-date').value, r = $('borrow-return-date');
+            r.min = b || todayStr();
+            if (r.value && b && r.value < b) r.value = b;
+        }
+        function openBorrowModal(id) {
+            const item = items.find(i => i.id === id);
             if (!item) return;
+            const avail = (Number(item.totalQty) || 0) - (item.borrowed || 0);
+            if (avail <= 0) return;
+            $('borrow-form').reset();
+            $('borrow-item-id').value = item.id;
+            $('borrow-item-title').textContent = t('borrowItemTitle', item.name, avail);
+            $('borrow-max-label').textContent = t('borrowMax', avail);
+            const q = $('borrow-qty'); q.max = avail; q.value = 1;
 
-            const qty = parseInt(document.getElementById('borrow-qty').value);
-            const available = item.totalQty - (item.borrowed || 0);
-
-            if (qty > available) {
-                alert(t('alQty'));
-                return;
-            }
-
-            const newLog = {
-                id: 'log_' + Date.now(),
-                itemId: item.id,
-                itemName: item.name,
-                borrower: document.getElementById('borrow-name').value.trim(),
-                className: document.getElementById('borrow-class').value.trim(),
-                qty,
-                purpose: document.getElementById('borrow-purpose').value.trim(),
-                borrowDate: document.getElementById('borrow-date').value,
-                returnDate: document.getElementById('borrow-return-date').value,
-                status: 'Đang mượn',
-                returnNote: '',
-                returnImg: '',
-                updatedAt: getFormattedDateTime()
-            };
-
-            logs.unshift(newLog);
-            syncBorrowedCount();
-            await saveDataToFirebase();
-            closeModal('borrow-modal');
-            document.getElementById('borrow-form').reset();
-        };
-
-        // RENDER LOGS
-        window.renderLogs = function() {
-            const tbody = document.getElementById('logs-table-body');
-            tbody.innerHTML = '';
-
-            if (logs.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="11" class="p-8 text-center muted">${t('noLogs')}</td></tr>`;
-                return;
-            }
-
-            logs.forEach(log => {
-                const tr = document.createElement('tr');
-                const isReturned = log.status === 'Đã trả';
-                const badgeStyle = isReturned
-                    ? 'background:#2C3B4D;color:#EEE9DF;border-color:#2C3B4D'
-                    : 'background:#FFB162;color:#1B2632;border-color:#FFB162';
-
-                tr.innerHTML = `
-                    <td class="p-4 font-semibold">${log.borrower}</td>
-                    <td class="p-4 muted">${log.className}</td>
-                    <td class="p-4 font-medium link-c">${log.itemName}</td>
-                    <td class="p-4 font-bold">${log.qty || 1}</td>
-                    <td class="p-4 muted max-w-xs truncate">${log.purpose || '---'}</td>
-                    <td class="p-4 muted">${log.borrowDate}</td>
-                    <td class="p-4 muted">${log.returnDate}</td>
-                    <td class="p-4">
-                        <span class="border text-xs font-bold px-2.5 py-1 rounded-lg" style="${badgeStyle}">
-                            ${statusLabel(log.status)}
-                        </span>
-                    </td>
-                    <td class="p-4 muted max-w-xs truncate">${log.returnNote || '---'}</td>
-                    <td class="p-4">
-                        ${log.returnImg ? `<a href="${log.returnImg}" target="_blank" class="link-c hover:underline flex items-center gap-1 text-xs"><i class="fa-solid fa-image"></i> ${t('viewImg')}</a>` : `<span class="muted">${t('none')}</span>`}
-                    </td>
-                    <td class="p-4 text-center ${isAdmin ? '' : 'hidden'} admin-only-col">
-                        <button onclick="openReturnModal('${log.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium transition mr-1 hover:opacity-80" style="background:#FFB162;color:#1B2632"><i class="fa-solid fa-pen"></i> ${t('btnReturn')}</button>
-                        <button onclick="deleteLog('${log.id}')" class="px-2 py-1 rounded-lg text-xs transition hover:opacity-80" style="background:#A35139;color:#EEE9DF"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        };
-
-        // CẬP NHẬT TRẢ ĐỒ
-        window.openReturnModal = function(logId) {
-            const log = logs.find(l => l.id === logId);
-            if (!log) return;
-
-            document.getElementById('return-log-id').value = log.id;
-            document.getElementById('return-item-info').innerText = t('returnInfo', log.borrower, log.itemName);
-            document.getElementById('return-note').value = log.returnNote || '';
-
-            const checkbox = document.getElementById('return-toggle-status');
-            checkbox.checked = (log.status === 'Đã trả');
-            toggleStatusText(checkbox);
-
-            openModal('return-modal');
-        };
-
-        window.handleReturnSubmit = async function(e) {
+            $('borrow-date').value = todayStr();
+            $('borrow-return-date').value = '';
+            syncReturnMin();
+            openModal('borrow-modal');
+        }
+        async function handleBorrowSubmit(e) {
             e.preventDefault();
-            const logId = document.getElementById('return-log-id').value;
-            const log = logs.find(l => l.id === logId);
-            if (!log) return;
+            const item = items.find(i => i.id === $('borrow-item-id').value);
+            if (!item) return;
+            const qty = parseInt($('borrow-qty').value, 10);
+            const avail = (Number(item.totalQty) || 0) - (item.borrowed || 0);
+            if (!qty || qty < 1 || qty > avail) { alert(t('alQty')); return; }
+            const borrowDate = $('borrow-date').value, returnDate = $('borrow-return-date').value;
+            if (returnDate < borrowDate) { alert(t('alDate')); return; }
 
-            const isChecked = document.getElementById('return-toggle-status').checked;
-            log.status = isChecked ? 'Đã trả' : 'Đang mượn';
-            log.returnNote = document.getElementById('return-note').value.trim();
+            const btn = $('borrow-submit');
+            btn.disabled = true;
+            logs.unshift({
+                id: 'log_' + Date.now(), itemId: item.id, itemName: item.name,
+                borrower: $('borrow-name').value.trim(), className: $('borrow-class').value.trim(),
+                qty, purpose: $('borrow-purpose').value.trim(), borrowDate, returnDate,
+                status: 'Đang mượn', returnNote: '', returnImg: '', updatedAt: getFormattedDateTime()
+            });
+            syncBorrowedCount();
+            const ok = await saveData();
+            btn.disabled = false;
+            if (ok) { closeModal('borrow-modal'); showToast(t('alSaved')); }
+        }
+
+        /* ---------- Nhật ký ---------- */
+        function renderLogs() {
+            const tb = $('logs-table-body');
+
+            if (!logs.length) { tb.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:2.5rem">${t('noLogs')}</td></tr>`; return; }
+            const today = todayStr();
+            tb.innerHTML = logs.map(log => {
+                const done = log.status === 'Đã trả';
+                const late = !done && log.returnDate && log.returnDate < today;
+                const proof = safeUrl(log.returnImg);
+                const id = esc(log.id);
+                return `<tr>
+                    <td><b>${esc(log.borrower)}</b></td>
+                    <td>${esc(log.className)}</td>
+                    <td><span class="item-name">${esc(log.itemName)}</span></td>
+                    <td><b>${esc(log.qty || 1)}</b></td>
+                    <td class="cut" title="${esc(log.purpose)}">${esc(log.purpose || '---')}</td>
+                    <td>${esc(fmtDate(log.borrowDate))}</td>
+                    <td>${esc(fmtDate(log.returnDate))}</td>
+                    <td><span class="pill ${done ? 'p-done' : 'p-borrow'}">${done ? t('stReturned') : t('stBorrowing')}</span>${late ? `<span class="pill p-late">${t('stOverdue')}</span>` : ''}</td>
+                    <td class="cut" title="${esc(log.returnNote)}">${esc(log.returnNote || '---')}</td>
+                    <td>${proof ? `<a class="text-btn" href="${esc(proof)}" target="_blank" rel="noopener noreferrer">${t('viewImg')}</a>` : `<span style="color:var(--muted)">${t('none')}</span>`}</td>
+                    <td class="admin-col"><div class="row-acts">
+                        <button type="button" class="text-btn" onclick="openReturnModal('${id}')">${t('btnReturn')}</button>
+                        <button type="button" class="text-btn" onclick="deleteLog('${id}')">${t('pDel')}</button>
+                    </div></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function toggleStatusText() {
+            const on = $('return-toggle-status').checked;
+            $('toggle-label').textContent = on ? t('stReturned') : t('stBorrowing');
+        }
+        function openReturnModal(logId) {
+            const log = logs.find(l => l.id === logId);
+
+            if (!log) return;
+            selectedReturnImgBase64 = null;
+            $('return-img-file').value = '';
+            const prev = $('return-img-preview');
+            const old = safeUrl(log.returnImg);
+            if (old) { prev.src = old; prev.classList.remove('hidden'); } else { prev.src = ''; prev.classList.add('hidden'); }
+            $('return-file-label').textContent = t('returnImgPh');
+            $('return-log-id').value = log.id;
+            $('return-item-info').textContent = t('returnInfo', log.borrower, log.itemName);
+            $('return-note').value = log.returnNote || '';
+            $('return-toggle-status').checked = log.status === 'Đã trả';
+            toggleStatusText();
+            openModal('return-modal');
+        }
+        async function previewReturnImage(e) {
+            const f = e.target.files && e.target.files[0];
+            if (!f) return;
+            try {
+                selectedReturnImgBase64 = await compressImage(f);
+                $('return-img-preview').src = selectedReturnImgBase64;
+                $('return-img-preview').classList.remove('hidden');
+                $('return-file-label').textContent = f.name;
+            } catch (err) { console.error(err); }
+        }
+        async function handleReturnSubmit(e) {
+            e.preventDefault();
+            const log = logs.find(l => l.id === $('return-log-id').value);
+            if (!log) return;
+            const btn = $('return-submit');
+            btn.disabled = true;
+            log.status = $('return-toggle-status').checked ? 'Đã trả' : 'Đang mượn';
+            log.returnNote = $('return-note').value.trim();
+
             if (selectedReturnImgBase64) log.returnImg = selectedReturnImgBase64;
             log.updatedAt = getFormattedDateTime();
-
             syncBorrowedCount();
-            await saveDataToFirebase();
-            closeModal('return-modal');
-            selectedReturnImgBase64 = null;
-        };
-
-        window.deleteLog = async function(id) {
+            const ok = await saveData();
+            btn.disabled = false;
+            if (ok) { closeModal('return-modal'); selectedReturnImgBase64 = null; showToast(t('alSaved')); }
+        }
+        async function deleteLog(id) {
             if (!confirm(t('cfDelLog'))) return;
             logs = logs.filter(l => l.id !== id);
             syncBorrowedCount();
-            await saveDataToFirebase();
-        };
-
-        // GHI CHÚ
-        window.renderNotes = function() {
-            const grid = document.getElementById('notes-grid');
-            grid.innerHTML = '';
-
-            if (notes.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12" style="color:var(--on-bg-soft)">${t('noNotes')}</div>`;
-                return;
-            }
-
-            notes.forEach(note => {
-                const card = document.createElement('div');
-                card.className = 'card-bg rounded-2xl p-5 space-y-3 relative transition';
-                card.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <h3 class="font-bold text-lg line-clamp-1 link-c">${note.title}</h3>
-                        ${isAdmin ? `
-                        <div class="flex gap-1">
-                            <button onclick="editNote('${note.id}')" class="muted hover:opacity-70 p-1"><i class="fa-solid fa-pen text-xs"></i></button>
-                            <button onclick="deleteNote('${note.id}')" class="link-c hover:opacity-70 p-1"><i class="fa-solid fa-trash text-xs"></i></button>
-                        </div>` : ''}
-                    </div>
-                    <p class="text-sm whitespace-pre-line leading-relaxed">${note.content}</p>
-                    <div class="text-[10px] muted pt-2 border-t flex items-center gap-1" style="border-color:var(--line)">
-                        <i class="fa-solid fa-clock"></i> ${t('updated')} ${note.date || t('unknown')}
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        };
-
-        window.openNoteModal = function() {
-            if (!isAdmin) {
-                alert(t('alNoteAdmin'));
-                return;
-            }
-            document.getElementById('note-id').value = '';
-            document.getElementById('note-title').value = '';
-            document.getElementById('note-content').value = '';
-            document.getElementById('note-modal-title').innerText = t('noteModalAdd');
-            openModal('note-modal');
-        };
-
-        window.editNote = function(id) {
-            const note = notes.find(n => n.id === id);
-            if (!note) return;
-            document.getElementById('note-id').value = note.id;
-            document.getElementById('note-title').value = note.title;
-            document.getElementById('note-content').value = note.content;
-            document.getElementById('note-modal-title').innerText = t('noteModalEdit');
-            openModal('note-modal');
-        };
-
-        window.handleSaveNote = async function(e) {
-            e.preventDefault();
-            const id = document.getElementById('note-id').value;
-            const title = document.getElementById('note-title').value.trim();
-            const content = document.getElementById('note-content').value.trim();
-
-            if (id) {
-                const note = notes.find(n => n.id === id);
-                if (note) {
-                    note.title = title;
-                    note.content = content;
-                    note.date = getFormattedDateTime();
-                }
-            } else {
-                notes.unshift({
-                    id: 'note_' + Date.now(),
-                    title,
-                    content,
-                    date: getFormattedDateTime()
-                });
-            }
-
-            await saveDataToFirebase();
-            closeModal('note-modal');
-        };
-
-        window.deleteNote = async function(id) {
-            if (!confirm(t('cfDelNote'))) return;
-            notes = notes.filter(n => n.id !== id);
-            await saveDataToFirebase();
-        };
-
-        // STATS
-        function updateStats() {
-            document.getElementById('stat-loai').innerText = items.length;
-
-            const totalBorrowed = logs.reduce((acc, l) => l.status === 'Đang mượn' ? acc + (Number(l.qty) || 1) : acc, 0);
-            document.getElementById('stat-muon').innerText = totalBorrowed;
-
-            const totalQtyAll = items.reduce((acc, i) => acc + (Number(i.totalQty) || 0), 0);
-            document.getElementById('stat-tong').innerText = totalQtyAll;
+            await saveData();
         }
 
-        // TABS & UTILS
-        window.switchTab = function(tab) {
-            if (tab === 'ghichu' && !isAdmin) {
-                alert(t('alNoteTab'));
-                openModal('admin-login-modal');
-                return;
-            }
+        /* ---------- Ghi chú ---------- */
+        function renderNotes() {
+            const grid = $('notes-grid');
+            if (!notes.length) { grid.innerHTML = `<p class="empty">${t('noNotes')}</p>`; return; }
+            grid.innerHTML = notes.map(n => {
+                const id = esc(n.id);
+                return `<article class="note">
+                    <h3>${esc(n.title)}</h3>
+                    <p>${esc(n.content)}</p>
+                    <div class="note-foot">
+                        <span>${t('updated')} ${esc(n.date || t('unknown'))}</span>
+                        ${isAdmin ? `<span class="acts">
+                            <button type="button" class="text-btn" onclick="editNote('${id}')">${t('pEdit')}</button>
+                            <button type="button" class="text-btn" onclick="deleteNote('${id}')">${t('pDel')}</button>
+                        </span>` : ''}
+                    </div>
+                </article>`;
+            }).join('');
 
-            currentTab = tab;
-            ['kho', 'nhatky', 'ghichu'].forEach(k => {
-                const mainEl = document.getElementById(`tab-${k}`);
-                const btnEl = document.getElementById(`btn-${k}`);
-                if (k === tab) {
-                    mainEl.classList.remove('hidden');
-                    btnEl.className = 'nav-link active';
-                } else {
-                    mainEl.classList.add('hidden');
-                    btnEl.className = 'nav-link';
-                }
-            });
-        };
-
-        window.setFilter = function(filter) {
-            activeFilter = filter;
-            const buttons = ['all', 'available', 'out', 'fixed', 'broken'];
-            buttons.forEach(b => {
-                const btn = document.getElementById(`filter-${b}`);
-                btn.className = (b === filter) ? 'chip active' : 'chip';
-            });
-            renderItems();
-        };
-
-        window.openModal = function(id) {
-            document.getElementById(id).classList.remove('hidden');
-        };
-
-        window.closeModal = function(id) {
-            document.getElementById(id).classList.add('hidden');
-        };
-
-        window.toggleStatusText = function(checkbox) {
-            const label = document.getElementById('toggle-label');
-            if (checkbox.checked) {
-                label.innerText = t('stReturned');
-                label.className = 'ml-2.5 text-xs font-bold text-emerald-700';
-                label.style.color = '';
+        }
+        function openNoteModal() {
+            if (!isAdmin) { alert(t('alNoteTab')); return; }
+            $('note-id').value = ''; $('note-title').value = ''; $('note-content').value = '';
+            $('note-modal-title').textContent = t('noteModalAdd');
+            openModal('note-modal');
+        }
+        function editNote(id) {
+            const n = notes.find(x => x.id === id);
+            if (!n) return;
+            $('note-id').value = n.id; $('note-title').value = n.title || ''; $('note-content').value = n.content || '';
+            $('note-modal-title').textContent = t('noteModalEdit');
+            openModal('note-modal');
+        }
+        async function handleSaveNote(e) {
+            e.preventDefault();
+            const id = $('note-id').value;
+            const title = $('note-title').value.trim();
+            const content = $('note-content').value.trim();
+            if (!title || !content) return;
+            if (id) {
+                const n = notes.find(x => x.id === id);
+                if (n) { n.title = title; n.content = content; n.date = getFormattedDateTime(); }
             } else {
-                label.innerText = t('stBorrowing');
-                label.className = 'ml-2.5 text-xs font-bold';
-                label.style.color = '#A35139';
+                notes.unshift({ id: 'note_' + Date.now(), title, content, date: getFormattedDateTime() });
             }
-        };
+            if (await saveData()) { closeModal('note-modal'); showToast(t('alSaved')); }
+        }
+        async function deleteNote(id) {
+            if (!confirm(t('cfDelNote'))) return;
+            notes = notes.filter(n => n.id !== id);
+            await saveData();
 
-        // IMAGE PREVIEWS
-        window.previewImage = function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    selectedImgBase64 = evt.target.result;
-                    document.getElementById('file-label-text').innerText = file.name;
-                };
-                reader.readAsDataURL(file);
+        }
+
+        /* ---------- Modal ---------- */
+        function openModal(id) { $(id).classList.remove('hidden'); }
+        function closeModal(id) {
+            $(id).classList.add('hidden');
+            if (id === 'add-modal') {
+                $('add-form').reset();
+                selectedImgBase64 = null;
+                $('file-label-text').textContent = t('addImgPh');
             }
-        };
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') document.querySelectorAll('.modal:not(.hidden)').forEach(m => closeModal(m.id));
+        });
+        document.querySelectorAll('.modal').forEach(m => {
+            m.addEventListener('mousedown', (e) => { if (e.target === m) closeModal(m.id); });
+        });
 
-        window.previewReturnImage = function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(evt) {
-                    selectedReturnImgBase64 = evt.target.result;
-                    document.getElementById('return-img-preview').src = evt.target.result;
-                    document.getElementById('return-img-preview-box').classList.remove('hidden');
-                    document.getElementById('return-file-label').innerText = file.name;
-                };
-                reader.readAsDataURL(file);
-            }
-        };
+        /* ---------- Xuất hàm cho onclick trong HTML ---------- */
+        Object.assign(window, {
+            toggleLang, toggleTheme, toggleMenu, toggleAdminLogin, handleAdminLogin,
+            switchTab, setFilter, renderItems, openModal, closeModal,
+            handleAddItem, previewImage, deleteItem,
+            openBorrowModal, handleBorrowSubmit, syncReturnMin,
+            openReturnModal, handleReturnSubmit, previewReturnImage, toggleStatusText, deleteLog,
+            openNoteModal, editNote, handleSaveNote, deleteNote
+        });
 
-        // KHỞI TẠO GIAO DIỆN
+        /* ---------- Khởi tạo ---------- */
         applyTheme();
         applyLang();
+
         updateAdminUI();
     </script>
 </body>
